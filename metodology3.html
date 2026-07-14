@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Методичка продаж | Банк Абсолют</title>
+<style>
+:root {
+  --primary: #F26522;
+  --primary-dark: #D9531E;
+  --primary-light: #FFF3E0;
+  --text-main: #333333;
+  --text-secondary: #666666;
+  --bg-main: #F8F9FA;
+  --white: #FFFFFF;
+  --success: #2E7D32;
+  --warning: #FF9800;
+  --shadow: 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-hover: 0 8px 24px rgba(242, 101, 34, 0.15);
+  --radius: 12px;
+  --blue: #1976D2;
+  --purple: #7B1FA2;
+  --red: #D32F2F;
+  --green: #388E3C;
+  --orange: #F57C00;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif; }
+body { background: var(--bg-main); color: var(--text-main); line-height: 1.6; }
+
+/* Шапка */
+.header { 
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); 
+  color: var(--white); 
+  padding: 20px 40px; 
+  box-shadow: 0 4px 15px rgba(242, 101, 34, 0.3); 
+  position: sticky; top: 0; z-index: 100; 
+}
+.header-inner { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+.logo { font-size: 26px; font-weight: 800; letter-spacing: 0.5px; }
+.logo span { color: var(--white); opacity: 0.8; font-weight: 300; margin: 0 5px; }
+
+/* Навигация */
+.nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.nav-btn { 
+  background: rgba(255,255,255,0.15); 
+  color: var(--white); 
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 8px 16px; 
+  border-radius: 8px; 
+  cursor: pointer; 
+  font-size: 14px; 
+  font-weight: 500;
+  transition: all 0.3s; 
+}
+.nav-btn:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
+.nav-btn.active { background: var(--white); color: var(--primary); font-weight: 700; border-color: var(--white); }
+
+/* Кнопки действий */
+.action-buttons { display: flex; gap: 10px; }
+.action-btn {
+  background: rgba(255,255,255,0.2);
+  color: var(--white);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.action-btn:hover { background: rgba(255,255,255,0.3); transform: translateY(-2px); }
+
+/* Контент */
+.container { max-width: 1400px; margin: 30px auto; padding: 0 20px; }
+.section { display: none; animation: fadeIn 0.4s ease-out; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+.card { 
+  background: var(--white); 
+  border-radius: var(--radius); 
+  padding: 35px; 
+  margin-bottom: 25px; 
+  box-shadow: var(--shadow); 
+  border: 1px solid rgba(0,0,0,0.03);
+}
+.card h2 { color: var(--primary); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 3px solid var(--primary-light); font-size: 28px; }
+.card h3 { color: var(--primary-dark); margin: 25px 0 12px; font-size: 20px; }
+.card h4 { color: var(--text-main); margin: 15px 0 8px; font-weight: 600; }
+.card p { line-height: 1.7; margin-bottom: 12px; color: var(--text-secondary); }
+.card ul, .card ol { margin: 10px 0 15px 25px; line-height: 1.8; color: var(--text-secondary); }
+.card li { margin-bottom: 6px; }
+
+/* Информационное предупреждение */
+.info-box { 
+  background: var(--primary-light); 
+  border-left: 4px solid var(--primary); 
+  padding: 16px 20px; 
+  margin: 20px 0; 
+  border-radius: 8px; 
+  font-size: 15px; 
+  color: var(--text-main);
+}
+.info-box b { color: var(--primary-dark); }
+.info-box a { color: var(--primary); text-decoration: none; font-weight: 600; border-bottom: 1px dashed var(--primary); }
+.info-box a:hover { border-bottom-style: solid; }
+
+/* Приветственная страница */
+.welcome { text-align: center; padding: 40px 20px; }
+.welcome h1 { font-size: 42px; color: var(--text-main); margin-bottom: 20px; font-weight: 800; }
+.welcome h1 span { color: var(--primary); }
+.welcome p { font-size: 18px; color: var(--text-secondary); max-width: 800px; margin: 0 auto 30px; }
+.welcome-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 40px; }
+.welcome-item { 
+  background: var(--white); 
+  padding: 30px 25px; 
+  border-radius: var(--radius); 
+  border-top: 4px solid var(--primary); 
+  cursor: pointer; 
+  transition: all 0.3s; 
+  text-align: left;
+  box-shadow: var(--shadow);
+}
+.welcome-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+.welcome-item h3 { color: var(--primary); margin-bottom: 12px; font-size: 20px; }
+.welcome-item p { color: var(--text-secondary); font-size: 15px; margin: 0; }
+
+/* Табы физ/юр */
+.tabs { display: flex; gap: 5px; margin-bottom: 25px; border-bottom: 2px solid #eee; flex-wrap: wrap; }
+.tab-btn { 
+  background: none; border: none; padding: 12px 24px; cursor: pointer; font-size: 16px; color: var(--text-secondary); 
+  border-bottom: 3px solid transparent; transition: all 0.3s; font-weight: 500;
+}
+.tab-btn:hover { color: var(--primary); }
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 700; }
+.tab-content { display: none; animation: fadeIn 0.3s; }
+.tab-content.active { display: block; }
+
+/* Скрипт диалога */
+.dialog { 
+  background: #FAFAFA; 
+  border-left: 4px solid var(--primary); 
+  padding: 18px 22px; 
+  margin: 15px 0; 
+  border-radius: 0 8px 8px 0; 
+}
+.dialog .manager { color: var(--primary); font-weight: 700; margin-bottom: 6px; font-size: 15px; }
+.dialog .client { color: var(--text-main); font-style: italic; margin-top: 10px; padding-left: 15px; border-left: 2px solid #ddd; }
+.dialog .stage { font-size: 11px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; font-weight: 700; }
+
+/* Возражения */
+.objection { 
+  background: #FFFBF0; 
+  border-left: 4px solid var(--warning); 
+  padding: 18px 22px; 
+  margin: 12px 0; 
+  border-radius: 0 8px 8px 0; 
+}
+.objection-title { font-weight: 700; color: var(--primary-dark); margin-bottom: 10px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.objection-title::before { content: '💡'; }
+
+/* КАЛЬКУЛЯТОРЫ - НОВЫЙ ДИЗАЙН */
+.calc-container {
+  background: linear-gradient(135deg, var(--blue) 0%, #0D47A1 100%);
+  border-radius: var(--radius);
+  padding: 40px;
+  color: var(--white);
+  box-shadow: 0 8px 24px rgba(25, 118, 210, 0.3);
+}
+.calc-container h2 { color: var(--white); border-bottom: 2px solid rgba(255,255,255,0.2); padding-bottom: 15px; margin-bottom: 10px; font-size: 32px; }
+.calc-container .subtitle { opacity: 0.9; margin-bottom: 30px; font-size: 16px; }
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+@media (max-width: 900px) { .calc-grid { grid-template-columns: 1fr; } }
+
+.calc-section {
+  background: rgba(255,255,255,0.1);
+  padding: 25px;
+  border-radius: var(--radius);
+  backdrop-filter: blur(10px);
+}
+.calc-section h3 { color: var(--white); margin-bottom: 20px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; opacity: 0.95; }
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-radius: 8px;
+  font-size: 16px;
+  background: rgba(255,255,255,0.95);
+  color: var(--text-main);
+  transition: all 0.3s;
+}
+.form-group input:focus, .form-group select:focus {
+  outline: none;
+  border-color: var(--white);
+  background: var(--white);
+}
+
+/* Слайдер */
+.slider-container { margin: 25px 0; }
+.slider-container label { display: block; margin-bottom: 10px; font-weight: 600; }
+.slider-wrapper { display: flex; align-items: center; gap: 15px; }
+.slider {
+  flex: 1;
+  -webkit-appearance: none;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.3);
+  outline: none;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--white);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.slider-value {
+  background: rgba(255,255,255,0.2);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  min-width: 200px;
+  text-align: center;
+}
+
+/* Чекбокс */
+.checkbox-group { 
+  display: flex; align-items: center; gap: 12px; 
+  padding: 15px; 
+  background: rgba(255,255,255,0.15); 
+  border-radius: 8px; 
+  cursor: pointer; 
+  transition: 0.3s;
+  margin-top: 15px;
+}
+.checkbox-group:hover { background: rgba(255,255,255,0.25); }
+.checkbox-group input[type="checkbox"] { 
+  width: 20px; height: 20px; 
+  cursor: pointer; 
+  accent-color: var(--success);
+}
+.checkbox-group label { margin: 0; cursor: pointer; font-weight: 600; }
+
+/* Кнопка расчета */
+.calc-button {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, var(--green) 0%, #2E7D32 100%);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 12px rgba(56, 142, 60, 0.3);
+}
+.calc-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(56, 142, 60, 0.4);
+}
+
+/* Карточки результатов */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+.result-card {
+  padding: 25px;
+  border-radius: var(--radius);
+  text-align: center;
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: transform 0.3s;
+}
+.result-card:hover { transform: translateY(-3px); }
+.result-card.purple { background: linear-gradient(135deg, #7B1FA2, #4A148C); }
+.result-card.orange { background: linear-gradient(135deg, #F57C00, #E65100); }
+.result-card.blue { background: linear-gradient(135deg, #1976D2, #0D47A1); }
+.result-card.red { background: linear-gradient(135deg, #D32F2F, #B71C1C); }
+.result-card.green { background: linear-gradient(135deg, #388E3C, #1B5E20); grid-column: 1 / -1; }
+
+.result-card .icon { font-size: 24px; margin-bottom: 10px; }
+.result-card .label { font-size: 13px; opacity: 0.9; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+.result-card .value { font-size: 28px; font-weight: 800; margin-bottom: 5px; }
+.result-card .subtext { font-size: 13px; opacity: 0.85; }
+
+/* Оптимальная стратегия */
+.strategy-box {
+  background: linear-gradient(135deg, #FFF9C4, #FFECB3);
+  border-left: 4px solid var(--warning);
+  padding: 20px 25px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--text-main);
+}
+.strategy-box h4 { color: var(--orange); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.strategy-box p { margin: 0; line-height: 1.7; }
+
+/* Ссылки */
+.ext-link { 
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--white); color: var(--primary); 
+  padding: 12px 24px; border-radius: 8px; 
+  text-decoration: none; font-weight: 700; margin: 15px 0; 
+  border: 2px solid var(--primary);
+  transition: all 0.3s; 
+}
+.ext-link:hover { background: var(--primary); color: var(--white); transform: translateY(-2px); }
+
+/* Шаги продаж */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 30px; }
+.step { 
+  background: var(--white); padding: 35px 25px 25px; border-radius: var(--radius); 
+  border-top: 4px solid var(--primary); position: relative; box-shadow: var(--shadow); 
+  transition: transform 0.3s;
+}
+.step:hover { transform: translateY(-3px); }
+.step-number { 
+  position: absolute; top: -20px; left: 25px; 
+  background: var(--primary); color: var(--white); 
+  width: 40px; height: 40px; border-radius: 50%; 
+  display: flex; align-items: center; justify-content: center; 
+  font-weight: 800; font-size: 18px; box-shadow: 0 4px 10px rgba(242, 101, 34, 0.4);
+}
+.step h3 { margin-top: 15px; color: var(--primary-dark); }
+
+/* Секреты продаж */
+.secrets-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+.secret-card { 
+  background: var(--white); padding: 25px; border-radius: var(--radius); 
+  border-left: 4px solid var(--primary); box-shadow: var(--shadow); 
+  transition: transform 0.3s;
+}
+.secret-card:hover { transform: translateY(-3px); }
+.secret-card h3 { color: var(--primary); margin-bottom: 12px; }
+
+/* Кнопки */
+.calc-btn { 
+  background: var(--primary); color: var(--white); border: none; 
+  padding: 14px 28px; font-size: 16px; border-radius: 8px; 
+  cursor: pointer; transition: all 0.3s; font-weight: 700; 
+  box-shadow: 0 4px 10px rgba(242, 101, 34, 0.3);
+}
+.calc-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+/* Таблица продаж */
+.sales-table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 25px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.sales-table th { background: var(--primary); color: var(--white); padding: 16px; text-align: left; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.sales-table td { padding: 14px 16px; border-bottom: 1px solid #eee; background: var(--white); }
+.sales-table tr:last-child td { border-bottom: none; }
+.sales-table tr:hover td { background: #FAFAFA; }
+.sales-table input { width: 90px; padding: 8px; border: 2px solid #E0E0E0; border-radius: 6px; text-align: center; font-weight: 600; transition: 0.3s; }
+.sales-table input:focus { outline: none; border-color: var(--primary); }
+
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 25px 0; }
+.stat-card { 
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark)); 
+  color: var(--white); 
+  padding: 25px 20px; 
+  border-radius: var(--radius); 
+  text-align: center; 
+  box-shadow: 0 6px 15px rgba(242, 101, 34, 0.25);
+}
+.stat-card .number { font-size: 36px; font-weight: 800; color: var(--white); }
+.stat-card .label { font-size: 14px; margin-top: 8px; opacity: 0.9; font-weight: 500; }
+
+/* Адаптив */
+@media (max-width: 768px) {
+  .header { padding: 15px 20px; }
+  .logo { font-size: 20px; }
+  .nav-btn { padding: 6px 12px; font-size: 12px; }
+  .card { padding: 20px; }
+  .welcome h1 { font-size: 28px; }
+  .calc-grid { grid-template-columns: 1fr; }
+  .results-grid { grid-template-columns: 1fr; }
+}
+
+/* ПЕЧАТЬ И PDF */
+@media print {
+  .header, .nav, .action-buttons, .welcome-grid, .calc-button, .ext-link, .tabs { display: none !important; }
+  .section { display: block !important; page-break-after: always; }
+  .card { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; }
+  body { background: white; }
+  .calc-container { background: white; color: black; box-shadow: none; border: 2px solid #333; }
+  .calc-container h2, .calc-container h3 { color: black; }
+  .result-card { break-inside: avoid; border: 1px solid #ddd; color: black !important; }
+  .result-card.purple, .result-card.orange, .result-card.blue, .result-card.red, .result-card.green {
+    background: white !important; color: black !important; border: 2px solid #333;
+  }
+  .result-card .value, .result-card .label { color: black !important; }
+  .strategy-box { background: #FFF9C4; border: 1px solid var(--warning); }
+}
+
+.print-only { display: none; }
+@media print { .print-only { display: block; font-size: 12px; color: #666; margin-bottom: 20px; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">АБСОЛЮТ<span>•</span>БАНК <span style="font-size: 16px; font-weight: 400; opacity: 0.9;">| Методичка продаж</span></div>
+    <div class="nav">
+      <button class="nav-btn active" onclick="showSection('home', this)">Главная</button>
+      <button class="nav-btn" onclick="showSection('steps', this)">5 шагов</button>
+      <button class="nav-btn" onclick="showSection('secrets', this)">Секреты</button>
+      <button class="nav-btn" onclick="showSection('vklady', this)">Вклады</button>
+      <button class="nav-btn" onclick="showSection('credits', this)">Кредиты</button>
+      <button class="nav-btn" onclick="showSection('ipoteka', this)">Ипотека</button>
+      <button class="nav-btn" onclick="showSection('cards', this)">Карты</button>
+      <button class="nav-btn" onclick="showSection('nszh', this)">НСЖ</button>
+      <button class="nav-btn" onclick="showSection('insurance', this)">Страхование</button>
+      <button class="nav-btn" onclick="showSection('garantii', this)">Гарантии</button>
+      <button class="nav-btn" onclick="showSection('rko', this)">РКО</button>
+      <button class="nav-btn" onclick="showSection('calc-vklad', this)">Калькулятор вклада</button>
+      <button class="nav-btn" onclick="showSection('calc-nszh', this)">Калькулятор НСЖ</button>
+      <button class="nav-btn" onclick="showSection('sales', this)">Учёт продаж</button>
+    </div>
+    <div class="action-buttons">
+      <button class="action-btn" onclick="window.print()">️ Печать / PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ГЛАВНАЯ -->
+<div id="home" class="section active">
+  <div class="print-only">
+    <h1>Методичка продаж продуктовой линейки Банка Абсолют</h1>
+    <p>Дата печати: <script>document.write(new Date().toLocaleDateString('ru-RU'))</script></p>
+  </div>
+  <div class="welcome">
+    <h1>Методичка продаж <span>продуктовой линейки</span></h1>
+    <p>Полный набор скриптов, техник и инструментов для успешных продаж. Подходит как новичкам, так и опытным специалистам.</p>
+    
+    <div class="info-box" style="text-align: left; max-width: 800px; margin: 20px auto;">
+      <b>️ Важно:</b> Ставки, условия и названия продуктов в методичке приведены как ориентир. Перед работой с клиентом обязательно проверьте актуальные условия на <a href="https://www.absolutbank.ru/" target="_blank">официальном сайте Банка Абсолют</a> или во внутренних системах банка.
+    </div>
+    
+    <a href="https://www.absolutbank.ru/" target="_blank" class="ext-link">🌐 Перейти на официальный сайт Банка Абсолют</a>
+    
+    <div class="welcome-grid">
+      <div class="welcome-item" onclick="showSection('steps', document.querySelectorAll('.nav-btn')[1])">
+        <h3>🎯 5 шагов продаж</h3>
+        <p>Универсальная технология успешной продажи любого продукта</p>
+      </div>
+      <div class="welcome-item" onclick="showSection('secrets', document.querySelectorAll('.nav-btn')[2])">
+        <h3>💡 Секреты продаж</h3>
+        <p>На чём делать акцент и как подсветить выгоды клиента</p>
+      </div>
+      <div class="welcome-item" onclick="showSection('vklady', document.querySelectorAll('.nav-btn')[3])">
+        <h3>💰 Вклады</h3>
+        <p>Линейка вкладов для физических и юридических лиц</p>
+      </div>
+      <div class="welcome-item" onclick="showSection('nszh', document.querySelectorAll('.nav-btn')[7])">
+        <h3>️ НСЖ</h3>
+        <p>Накопительное страхование жизни с налоговой выгодой</p>
+      </div>
+      <div class="welcome-item" onclick="showSection('calc-vklad', document.querySelectorAll('.nav-btn')[11])">
+        <h3> Калькулятор вклада</h3>
+        <p>Быстрый расчёт доходности для презентации клиенту</p>
+      </div>
+      <div class="welcome-item" onclick="showSection('sales', document.querySelectorAll('.nav-btn')[13])">
+        <h3>📊 Учёт продаж</h3>
+        <p>Внесение и отслеживание продаж по продуктам месяца</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5 ШАГОВ ПРОДАЖ -->
+<div id="steps" class="section">
+  <div class="card">
+    <h2> 5 шагов успешной продажи</h2>
+    <p>Универсальная технология продаж, применимая ко всем продуктам линейки Банка Абсолют. Каждый шаг критически важен — пропуск любого из них снижает вероятность закрытия сделки.</p>
+    
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Установление контакта</h3>
+        <p>Приветствие, представление, создание атмосферы доверия. Улыбка, зрительный контакт, открытая поза. Первые 30 секунд решают — будет ли клиент вас слушать.</p>
+        <div class="dialog">
+          <div class="stage">Приветствие</div>
+          <div class="manager">«Добрый день! Меня зовут [Имя], я специалист Банка Абсолют. Рада вас видеть! Проходите, пожалуйста. Подскажите, по какому вопросу вы к нам сегодня обратились?»</div>
+        </div>
+        <p><b>Задача:</b> расположить клиента, показать заинтересованность, перевести в режим диалога.</p>
+      </div>
+      
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Выявление потребностей</h3>
+        <p>Задаём открытые вопросы, слушаем клиента, понимаем его истинную цель. Используем технику SPIN: ситуационные → проблемные → извлекающие → направляющие вопросы.</p>
+        <div class="dialog">
+          <div class="stage">Открытые вопросы</div>
+          <div class="manager">«Подскажите, какие финансовые задачи вы сейчас решаете? На какой срок планируете разместить средства? Важна ли для вас возможность пополнять или снимать средства?»</div>
+          <div class="stage">Уточняющие</div>
+          <div class="manager">«А если средства понадобятся раньше — как вы планируете поступить? Есть ли у вас опыт размещения в других банках? Что для вас было важно в тех условиях?»</div>
+        </div>
+        <p><b>Задача:</b> понять не только запрос, но и мотивы, страхи, приоритеты клиента.</p>
+      </div>
+      
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Презентация продукта</h3>
+        <p>Показываем продукт через выгоды клиента, а не через характеристики. Формула: «Свойство → Выгода для клиента». Подкрепляем расчётами через калькулятор.</p>
+        <div class="dialog">
+          <div class="stage">Презентация через выгоды</div>
+          <div class="manager">«Исходя из того, что вы рассказали, вам подойдёт вклад [название]. Смотрите: при размещении 500 000 ₽ на 12 месяцев вы дополнительно получите 90 000 ₽ дохода. При этом вклад застрахован государством через АСВ — ваши средства под защитой. Давайте я прямо сейчас рассчитаю точную сумму?»</div>
+        </div>
+        <p><b>Задача:</b> показать клиенту, как продукт решает именно его задачу.</p>
+      </div>
+      
+      <div class="step">
+        <div class="step-number">4</div>
+        <h3>Работа с возражениями</h3>
+        <p>Выслушиваем, понимаем, принимаем и аргументированно отвечаем. Возражение — это запрос на дополнительную информацию, а не отказ. Техника «Присоединение → Аргумент → Вопрос».</p>
+        <div class="dialog">
+          <div class="client">«Мне нужно подумать...»</div>
+          <div class="manager">«Конечно, решение важное, и я понимаю ваше желание всё взвесить. Подскажите, что именно вызывает сомнения — условия, срок или сумма? Возможно, я смогу прояснить какой-то момент, чтобы вам было проще принять решение.»</div>
+        </div>
+        <p><b>Задача:</b> превратить возражение в диалог и закрыть последний сомневающийся вопрос.</p>
+      </div>
+      
+      <div class="step">
+        <div class="step-number">5</div>
+        <h3>Закрытие сделки и cross-sell</h3>
+        <p>Предлагаем оформить, используем закрывающие вопросы, фиксируем договорённости. После оформления — предлагаем дополнительные продукты (cross-sell).</p>
+        <div class="dialog">
+          <div class="stage">Закрытие</div>
+          <div class="manager">«Оформляем на 12 месяцев с ежемесячной капитализацией? Вам удобнее получить карту сейчас или перевести на существующую?»</div>
+          <div class="stage">Cross-sell</div>
+          <div class="manager">«Кстати, к вашему вкладу отлично подойдёт программа НСЖ — вы получите ещё и налоговый вычет 13%, а суммарная выгода будет значительно выше. Показать расчёт?»</div>
+        </div>
+        <p><b>Задача:</b> довести до оформления и увеличить средний чек за счёт дополнительных продуктов.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- СЕКРЕТЫ ПРОДАЖ -->
+<div id="secrets" class="section">
+  <div class="card">
+    <h2>💡 Секреты успешных продаж</h2>
+    <p>На чём акцентировать внимание и как подсветить выгоды для клиента.</p>
+    
+    <div class="secrets-grid">
+      <div class="secret-card">
+        <h3>🎁 Говорите о выгодах, а не о продукте</h3>
+        <p>Клиенту не важна ставка сама по себе — ему важна <b>его выгода</b>. Вместо «ставка 18%» говорите «вы получите дополнительно 90 000 ₽ за год на сумму 500 000 ₽». Цифры в рублях работают сильнее процентов.</p>
+      </div>
+      
+      <div class="secret-card">
+        <h3>👂 Слушайте больше, чем говорите</h3>
+        <p>Правило 70/30: 70% времени говорит клиент, 30% — вы. Задавайте открытые вопросы и внимательно слушайте ответы — в них ключ к продаже. Записывайте ключевые слова клиента и используйте их в презентации.</p>
+      </div>
+      
+      <div class="secret-card">
+        <h3>🔥 Создавайте срочность</h3>
+        <p>«Акция действует до конца месяца», «Осталось 3 места по специальной ставке», «Сегодня оформим — завтра уже начнёт капить доход». Но срочность должна быть реальной — не обманывайте клиента.</p>
+      </div>
+      
+      <div class="secret-card">
+        <h3>🛡️ Подчёркивайте надёжность</h3>
+        <p>Банк Абсолют — системно значимый банк, вклады застрахованы АСВ до 1,4 млн ₽. Это мощный аргумент для сомневающихся клиентов. Упоминайте лицензию ЦБ, историю банка, рейтинги.</p>
+      </div>
+      
+      <div class="secret-card">
+        <h3>🎯 Персонализируйте предложение</h3>
+        <p>Используйте данные клиента: «Вижу, вы активно пользуетесь картой — давайте подключим кэшбэк 5% на ваши любимые категории». Персонализация повышает конверсию в 2-3 раза.</p>
+      </div>
+      
+      <div class="secret-card">
+        <h3>📈 Продавайте комплексно (cross-sell)</h3>
+        <p>Один продукт тянет за собой другой. Оформили вклад? Предложите НСЖ с налоговой выгодой. Взяли ипотеку? Оформите страховку. Открыли РКО? Предложите зарплатный проект.</p>
+      </div>
+      
+      <div class="secret-card">
+        <h3>💪 Уверенность в голосе</h3>
+        <p>Говорите спокойно, уверенно, без слов-паразитов. Клиент считывает вашу уверенность и начинает доверять продукту. Если вы сами не верите в продукт — клиент тем более не купит.</p>
+      </div>
+      
+      <div class="secret-card">
+        <h3>🎨 Визуализируйте выгоду</h3>
+        <p>Используйте калькуляторы, таблицы, графики. Когда клиент видит конкретные цифры своей выгоды — решение принимается быстрее. Покажите сравнение «было/стало».</p>
+      </div>
+      
+      <div class="secret-card">
+        <h3>🤝 Работайте с эмоциями</h3>
+        <p>Люди покупают на эмоциях, а обосновывают логикой. Сначала продайте мечту/спокойствие/безопасность, потом подкрепите цифрами. «Представьте: через год у вас будет сумма на долгожданное путешествие...»</p>
+      </div>
+      
+      <div class="secret-card">
+        <h3>🎓 Знайте продукт досконально</h3>
+        <p>Клиент чувствует, когда специалист плавает в условиях. Изучите все продукты, условия, тарифы, ограничения. Уверенное знание продукта — 50% успеха продажи.</p>
+      </div>
+    </div>
+    
+    <h3 style="margin-top: 30px;">🎯 На чём акцентировать внимание по продуктам:</h3>
+    <ul>
+      <li><b>Вклады</b> — надёжность (АСВ), высокая ставка, удобство онлайн-управления, капитализация</li>
+      <li><b>Кредиты</b> — быстрое решение, низкая ставка, без скрытых комиссий, досрочное погашение без штрафов</li>
+      <li><b>Ипотека</b> — семейные программы, господдержка, комфортный платёж, возможность досрочного погашения</li>
+      <li><b>Карты</b> — кэшбэк, бесплатное обслуживание, бонусы партнёров, грейс-период</li>
+      <li><b>НСЖ</b> — налоговый вычет 13%, страховая защита, гарантированный доход, защита от взысканий</li>
+      <li><b>Страхование</b> — защита семьи, имущества, финансовая безопасность</li>
+      <li><b>Банковские гарантии</b> — скорость оформления, участие в госзакупках, без изъятия оборотных средств</li>
+      <li><b>РКО</b> — бесплатное открытие, онлайн-банк, интеграция с 1С, быстрые платежи через СБП</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ВКЛАДЫ -->
+<div id="vklady" class="section">
+  <div class="card">
+    <h2>💰 Вклады Банка Абсолют</h2>
+    <a href="https://www.absolutbank.ru/personal/savings/" target="_blank" class="ext-link"> Вклады на сайте Банка Абсолют →</a>
+    
+    <div class="info-box">
+      <b>⚠️ Внимание:</b> Ставки и условия вкладов меняются. Перед продажей проверьте актуальные тарифы на сайте или во внутренней системе банка.
+    </div>
+    
+    <h3> Презентация продуктовой линейки</h3>
+    <p>Банк Абсолют предлагает широкую линейку вкладов для физических и юридических лиц с конкурентными ставками, застрахованных АСВ до 1,4 млн ₽. Все вклады можно открыть онлайн через мобильное приложение или интернет-банк.</p>
+    
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('vklady-fiz', this)">👤 Для физических лиц</button>
+      <button class="tab-btn" onclick="showTab('vklady-yur', this)">🏢 Для юридических лиц</button>
+    </div>
+    
+    <div id="vklady-fiz" class="tab-content active">
+      <h4>Основные виды вкладов:</h4>
+      <ul>
+        <li><b>«Абсолютный доход»</b> — максимальная ставка при размещении на фиксированный срок без снятия и пополнения. Для клиентов, которым важна максимальная доходность и не планируется снятие средств.</li>
+        <li><b>«Удобный»</b> — с возможностью пополнения и частичного снятия, неснижаемый остаток. Для клиентов, которым важна гибкость и доступ к средствам.</li>
+        <li><b>«Пенсионный плюс»</b> — специальные условия для пенсионеров с повышенной ставкой.</li>
+        <li><b>«Накопительный»</b> — с ежемесячной капитализацией процентов. Доход выше за счёт эффекта «сложного процента».</li>
+        <li><b>«Сезонный»</b> — акционные предложения с повышенной ставкой на ограниченный срок.</li>
+        <li><b>«Мультивалютный»</b> — размещение в рублях, долларах, евро. Для диверсификации валютных рисков.</li>
+      </ul>
+      
+      <h4>🎬 Полный скрипт продажи</h4>
+      
+      <div class="dialog">
+        <div class="stage">Этап 1. Установление контакта</div>
+        <div class="manager">«Добрый день! Меня зовут [Имя], я специалист Банка Абсолют. Рада вас видеть! Проходите, пожалуйста. Подскажите, по какому вопросу вы к нам сегодня обратились?»</div>
+        <div class="client">«Хочу узнать про вклады, есть свободные средства.»</div>
+        <div class="manager">«Отлично, вы по адресу! У нас сейчас действуют очень интересные условия. Прежде чем я расскажу о конкретных продуктах, позвольте задать несколько вопросов — это поможет подобрать именно тот вклад, который подойдёт вам по всем параметрам.»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 2. Выявление потребностей</div>
+        <div class="manager">«Подскажите, пожалуйста, какую сумму вы рассматриваете для размещения?»</div>
+        <div class="client">«Около 500 тысяч рублей.»</div>
+        <div class="manager">«Приняла. А на какой срок планируете разместить — на несколько месяцев или на год-два?»</div>
+        <div class="client">«Думаю, на год.»</div>
+        <div class="manager">«Поняла. И важный момент: в течение этого года вам могут понадобиться эти средства, или вы готовы разместить их полностью и без снятия?»</div>
+        <div class="client">«Вроде не должны понадобиться, но точно не могу сказать.»</div>
+        <div class="manager">«Понимаю. Тогда у меня ещё пара вопросов: вы рассматриваете только срочные вклады или накопительные счета с возможностью пополнения тоже интересны? И для вас важна максимальная ставка или удобство управления через приложение?»</div>
+        <div class="client">«И то, и другое важно. И ставка хорошая, и чтобы можно было через телефон управлять.»</div>
+        <div class="manager">«Отлично, теперь я понимаю вашу ситуацию. Смотрите, исходя из того, что вы рассказали, у меня для вас есть два интересных варианта...»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 3. Презентация продукта</div>
+        <div class="manager">«Первый вариант — вклад "Абсолютный доход". Это наш флагманский продукт с максимальной ставкой. При размещении 500 000 ₽ на 12 месяцев вы дополнительно получите 90 000 ₽ дохода. Ставка фиксируется на весь срок — никаких сюрпризов. Все управление через приложение — можно посмотреть остаток, историю операций, заказать справку. И главное — вклад застрахован государством через АСВ до 1,4 млн ₽.»</div>
+        <div class="manager">«Второй вариант — вклад "Удобный". Ставка чуть ниже, но зато вы можете в любой момент пополнить вклад или снять часть средств без потери процентов, при соблюдении неснижаемого остатка. Если для вас важна гибкость — это идеальный вариант.»</div>
+        <div class="manager">«И третий момент, о котором хочу сказать: к вашему вкладу мы можем добавить программу НСЖ — накопительное страхование жизни. Это даст вам дополнительно налоговый вычет 13% и страховую защиту. Суммарная выгода получается значительно выше, чем по одному вкладу. Хотите, рассчитаю?»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 4. Работа с возражениями</div>
+        <div class="client">«Интересно, но мне нужно подумать.»</div>
+        <div class="manager">«Конечно, решение важное, и я понимаю ваше желание всё взвесить. Подскажите, что именно вызывает сомнения — условия, срок или сумма? Возможно, я смогу прояснить какой-то момент, чтобы вам было проще принять решение.»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 5. Закрытие сделки</div>
+        <div class="manager">«Смотрите, акционная ставка по вкладу "Абсолютный доход" действует только до конца месяца. Если оформим сегодня — ставка зафиксируется на весь год, и вы гарантированно получите свой доход. Давайте оформим? Вам удобнее перевести средства с карты другого банка или внесёте наличными?»</div>
+        <div class="client">«Давайте оформим, переведу с карты.»</div>
+        <div class="manager">«Отлично! Сейчас подготовлю документы. И пока мы оформляем, покажу вам расчёт по НСЖ — думаю, вам понравится сумма налогового вычета.»</div>
+      </div>
+      
+      <h4> Отработка возражений — расширенная база</h4>
+      
+      <div class="objection">
+        <div class="objection-title">«У меня уже есть вклад в другом банке»</div>
+        <p>«Понимаю, это говорит о том, что вы умеете работать со своими финансами — это здорово. Подскажите, когда у вас заканчивается текущий вклад? Дело в том, что у нас сейчас ставки выше на 0,5-1%, и вы можете рассмотреть размещение у нас после окончания того вклада. Или оформить у нас дополнительный — диверсификация всегда полезна, тем более в пределах 1,4 млн застрахованы в любом банке. Давайте сравним условия — я прямо сейчас рассчитаю, что будет выгоднее?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«Ставка низкая, я хочу выше»</div>
+        <p>«Согласен, хочется максимум. Давайте посмотрим: если вы готовы разместить на больший срок или увеличить сумму — ставка будет выше. У нас есть специальные условия для сумм от 1,5 млн ₽. Плюс есть программа НСЖ, где помимо дохода вы получаете страховую защиту и налоговый вычет 13% — суммарная выгода получается выше любого вклада. Давайте я покажу расчёт — цифры говорят сами за себя.»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«Мне нужны деньги, вдруг срочно понадобятся»</div>
+        <p>«Тогда рассмотрите вклад "Удобный" — вы можете пополнять и снимать средства без потери процентов, при соблюдении неснижаемого остатка. Плюс к нему можно оформить кредитную карту с грейс-периодом 100 дней — быстрый доступ к деньгам в любой момент без использования средств вклада. И ещё один вариант: часть средств на срочный вклад под высокий процент, часть — на накопительный счёт с возможностью снятия в любой момент. Такой комбинированный подход даст и доход, и гибкость.»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«Я не доверяю банкам»</div>
+        <p>«Понимаю ваши опасения, особенно с учётом опыта прошлых лет. Но смотрите: Банк Абсолют входит в перечень системно значимых банков России — это означает особый контроль со стороны Центрального банка. Все вклады застрахованы государством через АСВ до 1,4 млн ₽ — это значит, что даже в теоретическом случае проблем банка государство вернёт вам всю сумму. Это надёжнее, чем хранить деньги дома — там их могут украсть, они могут обесцениться из-за инфляции, и никакой страховки нет. Давайте я покажу вам договор страхования АСВ?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«Мне нужно подумать»</div>
+        <p>«Конечно, решение важное. Подскажите, что именно вызывает сомнения — сумма, срок или условия? Я могу рассчитать для вас конкретную выгоду прямо сейчас, чтобы вы видели цифры. Тем более акционная ставка действует только до конца месяца — если отложить, можно потерять 0,5-1% доходности. Давайте я распечатаю вам расчёт, вы дома спокойно посмотрите, а завтра созвонимся и примем решение?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«Инфляция съест весь доход»</div>
+        <p>«Согласен, инфляция есть, и это важный фактор. Но посмотрите на ситуацию так: если деньги просто лежат — они теряют 100% стоимости из-за инфляции. А на вкладе вы как минимум сохраняете и немного приумножаете. Плюс можно рассмотреть комбинацию: часть на вкладе для стабильности, часть в НСЖ/ИСЖ для большей доходности, часть в валюте для диверсификации. Такой подход защищает от инфляции лучше, чем просто хранение денег. Хотите, рассчитаю несколько вариантов?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«Я хочу вложить в недвижимость / акции / криптовалюту»</div>
+        <p>«Отличные идеи, и они могут быть очень доходными. Но у каждого инструмента свои риски: недвижимость — низкая ликвидность, акции — волатильность, криптовалюта — высокий риск. Вклад — это про стабильность и гарантию. Я предлагаю не выбирать что-то одно, а комбинировать: основу портфеля — во вкладе для надёжности, часть — в более рисковых инструментах для роста. Так вы и сохраните, и приумножите. Какой процент от суммы вы готовы разместить в надёжный инструмент?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«У меня нет сейчас свободных средств»</div>
+        <p>«Понимаю. Но посмотрите: даже небольшие регулярные пополнения дают отличный результат за счёт сложного процента. Например, 5 000 ₽ в месяц на вкладе с капитализацией за год превратятся в 63 000 ₽. А если добавить налоговый вычет по НСЖ — ещё больше. Главное — начать. Можем открыть вклад с минимальной суммы и настроить автопополнение — вы даже не заметите, как накопится приличная сумма.»</p>
+      </div>
+    </div>
+    
+    <div id="vklady-yur" class="tab-content">
+      <h4>Основные виды депозитов для бизнеса:</h4>
+      <ul>
+        <li><b>Срочные депозиты</b> — размещение свободных средств на фиксированный срок от 1 дня до 3 лет</li>
+        <li><b>Депозиты до востребования</b> — для оперативного управления ликвидностью</li>
+        <li><b>Овернайты</b> — размещение средств на 1 день с начислением процентов</li>
+        <li><b>Специальные условия</b> — для крупных корпоративных клиентов с индивидуальными ставками</li>
+        <li><b>Депозиты в валюте</b> — для компаний с ВЭД</li>
+      </ul>
+      
+      <h4>🎬 Полный скрипт продажи</h4>
+      
+      <div class="dialog">
+        <div class="stage">Этап 1. Установление контакта</div>
+        <div class="manager">«Иван Иванович, добрый день! Это [Имя], Банк Абсолют, ваш персональный менеджер. Удобно сейчас говорить? Я звоню по поводу оптимизации работы с вашими свободными средствами.»</div>
+        <div class="client">«Да, слушаю.»</div>
+        <div class="manager">«Отлично. Изучил движение по вашим счетам и вижу, что регулярно остаются свободные средства на расчётном счёте. Предлагаю обсудить, как заставить эти деньги работать на компанию.»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 2. Выявление потребностей</div>
+        <div class="manager">«Подскажите, как вы сейчас управляете свободной ликвидностью? Размещаете где-то или держите на расчётном счёте?»</div>
+        <div class="client">«В основном на счёте, иногда на день-два кладём.»</div>
+        <div class="manager">«Понял. А какой средний объём свободных средств у вас бывает — сотни тысяч, миллионы?»</div>
+        <div class="client">«По-разному, бывает и 5, и 10 миллионов.»</div>
+        <div class="manager">«Отлично. И важный момент: вы планируете крупные платежи в ближайшие недели, или это средства, которые точно можно разместить на более длительный срок?»</div>
+        <div class="client">«Часть точно можно на месяц-два.»</div>
+        <div class="manager">«Тогда у меня для вас есть конкретное предложение, которое принесёт компании дополнительный доход без каких-либо рисков.»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 3. Презентация продукта</div>
+        <div class="manager">«Предлагаю рассмотреть срочный депозит на 60 дней. При сумме 5 млн ₽ доход составит около X рублей — это чистая прибыль компании без дополнительных усилий. При этом средства можно разбить: часть на срочный депозит под высокий процент, часть — на депозит до востребования для оперативных платежей. Все операции через клиент-банк, никаких визитов в офис.»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 4. Работа с возражениями</div>
+        <div class="client">«Деньги могут понадобиться для бизнеса.»</div>
+        <div class="manager">«Понимаю. Тогда рассмотрим депозит с возможностью досрочного расторжения или овернайт — деньги работают даже 1 день. Либо разделим сумму: часть на срочный депозит под высокий процент, часть — на депозит до востребования для оперативных нужд. Так вы и доход получите, и ликвидность сохраните.»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 5. Закрытие сделки</div>
+        <div class="manager">«Давайте я подготовлю документы, вам нужно будет только подписать через клиент-банк. Могу всё оформить дистанционно — вы даже в офис приезжать не будете. Когда вам удобно подписать — сегодня или завтра?»</div>
+      </div>
+      
+      <h4>⚡ Отработка возражений</h4>
+      
+      <div class="objection">
+        <div class="objection-title">«Деньги могут понадобиться для бизнеса»</div>
+        <p>«Понимаю, ликвидность для бизнеса критична. Тогда рассмотрим несколько вариантов: во-первых, депозит с возможностью досрочного расторжения — да, ставка будет чуть ниже, но деньги можно вернуть в любой момент. Во-вторых, овернайт — деньги работают даже 1 день, а утром уже доступны. В-третьих, разделим сумму: 70% на срочный депозит под высокий процент, 30% — на депозит до востребования для оперативных нужд. Такой подход даёт и доход, и гибкость. Какой вариант вам ближе?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«У нас уже есть депозит в другом банке»</div>
+        <p>«Отлично, значит вы понимаете выгоду такого размещения. Давайте сравним условия — возможно, у нас ставка будет интереснее, особенно при увеличении суммы. Плюс диверсификация банков-партнёров снижает риски — это базовый принцип корпоративных финансов. Могу подготовить сравнительную таблицу по вашим текущим условиям и нашим?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«Нет времени разбираться»</div>
+        <p>«Я всё подготовлю сам: рассчитаю выгоду, подготовлю документы, согласую с юристами. Вам нужно будет только подписать через клиент-банк — это 2 минуты. Могу приехать к вам в офис в удобное время или оформить полностью дистанционно. Когда вам удобнее — сегодня после обеда или завтра утром?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«У нас свои правила — только согласование с финдиром»</div>
+        <p>«Понимаю, это правильный подход. Давайте я подготовлю презентацию для финансового директора: сравнение условий, расчёт выгоды, риски — всё в одном документе. Вы только перешлёте, а я готов ответить на любые вопросы на встрече или по телефону. Когда финдир будет доступен для обсуждения?»</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- КАЛЬКУЛЯТОР ВКЛАДОВ - НОВЫЙ ДИЗАЙН -->
+<div id="calc-vklad" class="section">
+  <div class="calc-container">
+    <h2> Калькулятор вкладов</h2>
+    <p class="subtitle">Рассчитайте доход по вкладам Абсолют Банка</p>
+    
+    <div class="calc-grid">
+      <div class="calc-section">
+        <h3>💼 Параметры вклада</h3>
+        
+        <div class="form-group">
+          <label>Тип вклада</label>
+          <select id="vklad-type" onchange="calcVkladNew()">
+            <option value="13.6">Абсолютный ПЛЮС (13,6%)</option>
+            <option value="15">Абсолютный доход (15%)</option>
+            <option value="14">Удобный (14%)</option>
+            <option value="14.5">Пенсионный плюс (14,5%)</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>Сумма (₽)</label>
+          <input type="number" id="vklad-sum-new" value="500000" min="10000" oninput="calcVkladNew()">
+        </div>
+        
+        <div class="form-group">
+          <label>Срок</label>
+          <select id="vklad-term-new" onchange="calcVkladNew()">
+            <option value="3">3 месяца</option>
+            <option value="6">6 месяцев</option>
+            <option value="12" selected>12 месяцев</option>
+            <option value="24">24 месяца</option>
+            <option value="36">36 месяцев</option>
+          </select>
+        </div>
+        
+        <div class="checkbox-group">
+          <input type="checkbox" id="vklad-cap-new" onchange="calcVkladNew()">
+          <label for="vklad-cap-new">Капитализация процентов</label>
+        </div>
+      </div>
+      
+      <div class="calc-section">
+        <h3>📊 Результаты расчёта</h3>
+        <div id="vklad-results-new">
+          <div class="results-grid">
+            <div class="result-card purple">
+              <div class="icon">📈</div>
+              <div class="label">Проценты</div>
+              <div class="value" id="vklad-percent-new">68 000 ₽</div>
+              <div class="subtext">за 12 мес.</div>
+            </div>
+            <div class="result-card orange">
+              <div class="icon">💎</div>
+              <div class="label">Итого</div>
+              <div class="value" id="vklad-total-new">568 000 ₽</div>
+              <div class="subtext">вклад + проценты</div>
+            </div>
+            <div class="result-card red">
+              <div class="icon"></div>
+              <div class="label">Эффект. ставка</div>
+              <div class="value" id="vklad-eff-rate-new">13.60%</div>
+              <div class="subtext">годовых</div>
+            </div>
+            <div class="result-card green">
+              <div class="icon">💵</div>
+              <div class="label">В месяц</div>
+              <div class="value" id="vklad-month-new">5 667 ₽</div>
+              <div class="subtext">средний доход</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <button class="calc-button" onclick="window.print()">🖨️ Распечатать расчёт / PDF</button>
+  </div>
+</div>
+
+<!-- КАЛЬКУЛЯТОР НСЖ - НОВЫЙ ДИЗАЙН -->
+<div id="calc-nszh" class="section">
+  <div class="calc-container">
+    <h2>🧮 Калькулятор НСЖ и вклада</h2>
+    <p class="subtitle">Сравните выгоду НСЖ и вклада, разбейте сумму между ними</p>
+    
+    <div class="calc-grid">
+      <div class="calc-section">
+        <h3>💰 Общая сумма (₽)</h3>
+        <div class="form-group">
+          <input type="number" id="nszh-total-sum" value="500000" min="10000" oninput="calcNszhNew()">
+        </div>
+        
+        <h3>📊 Распределение</h3>
+        <div class="slider-container">
+          <label>% на НСЖ</label>
+          <div class="slider-wrapper">
+            <input type="range" class="slider" id="nszh-slider" min="0" max="100" value="50" oninput="updateSliderValue(); calcNszhNew()">
+            <div class="slider-value" id="slider-value">50% на НСЖ | 50% на вклад</div>
+          </div>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div class="form-group">
+            <label>Ставка НСЖ (%)</label>
+            <input type="number" id="nszh-rate-new" value="9" min="1" max="20" step="0.1" oninput="calcNszhNew()">
+          </div>
+          <div class="form-group">
+            <label>Ставка вклада (%)</label>
+            <input type="number" id="vklad-rate-new" value="12" min="1" max="30" step="0.1" oninput="calcNszhNew()">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>Срок (лет)</label>
+          <select id="nszh-term-new" onchange="calcNszhNew()">
+            <option value="2">2 года</option>
+            <option value="3">3 года</option>
+            <option value="5" selected>5 лет</option>
+            <option value="7">7 лет</option>
+            <option value="10">10 лет</option>
+          </select>
+        </div>
+        
+        <div class="checkbox-group">
+          <input type="checkbox" id="nszh-vychet-new" checked onchange="calcNszhNew()">
+          <label for="nszh-vychet-new">Учитывать налоговый вычет 13%</label>
+        </div>
+      </div>
+      
+      <div class="calc-section">
+        <h3>📊 Результаты сравнения</h3>
+        <div class="results-grid" id="nszh-results-new">
+          <div class="result-card purple">
+            <div class="icon">🛡️</div>
+            <div class="label">На НСЖ</div>
+            <div class="value" id="nszh-amount-new">250 000 ₽</div>
+            <div class="subtext">доход: <span id="nszh-income-new">45 000 ₽</span></div>
+          </div>
+          <div class="result-card orange">
+            <div class="icon">💰</div>
+            <div class="label">На вкладе</div>
+            <div class="value" id="vklad-amount-new">250 000 ₽</div>
+            <div class="subtext">доход: <span id="vklad-income-new">67 434 ₽</span></div>
+          </div>
+          <div class="result-card blue">
+            <div class="icon">🏛️</div>
+            <div class="label">Налоговый вычет</div>
+            <div class="value" id="nszh-vychet-amount-new">32 500 ₽</div>
+            <div class="subtext">13% от взносов НСЖ</div>
+          </div>
+          <div class="result-card red">
+            <div class="icon">🛡️</div>
+            <div class="label">Страховая защита</div>
+            <div class="value" id="nszh-insurance-new">295 000 ₽</div>
+            <div class="subtext">на весь срок</div>
+          </div>
+          <div class="result-card green">
+            <div class="icon">💎</div>
+            <div class="label">Итого через <span id="total-years">2</span> года</div>
+            <div class="value" id="nszh-total-amount-new">644 934 ₽</div>
+            <div class="subtext">вклад + НСЖ + вычет</div>
+          </div>
+        </div>
+        
+        <div class="strategy-box">
+          <h4>💡 Оптимальная стратегия</h4>
+          <p id="strategy-text">вы разделили сумму 500 000 ₽ между НСЖ (50%) и вкладом (50%). Итого через 2 года: <b>644 934 ₽</b>. Вы получаете и высокую доходность вклада, и налоговый вычет от НСЖ, и страховую защиту.</p>
+        </div>
+      </div>
+    </div>
+    
+    <button class="calc-button" onclick="window.print()">🖨️ Распечатать расчёт / PDF</button>
+  </div>
+</div>
+
+<!-- ОСТАЛЬНЫЕ РАЗДЕЛЫ (сокращённо для экономии места) -->
+<!-- КРЕДИТЫ -->
+<div id="credits" class="section">
+  <div class="card">
+    <h2>💳 Кредиты наличными</h2>
+    <a href="https://www.absolutbank.ru/personal/loans/" target="_blank" class="ext-link">🌐 Кредиты на сайте Банка Абсолют →</a>
+    
+    <div class="info-box">
+      <b>⚠️ Внимание:</b> Ставки и условия кредитования зависят от множества факторов. Перед продажей проверьте актуальные тарифы на сайте или во внутренней системе банка.
+    </div>
+    
+    <h3>📋 Презентация продуктовой линейки</h3>
+    <p>Кредиты наличными Банка Абсолют — быстрое решение финансовых задач с прозрачными условиями и без скрытых комиссий. Решение за 5 минут по двум документам.</p>
+    
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('credits-fiz', this)">👤 Для физических лиц</button>
+      <button class="tab-btn" onclick="showTab('credits-yur', this)">🏢 Для бизнеса</button>
+    </div>
+    
+    <div id="credits-fiz" class="tab-content active">
+      <h4>Виды кредитов:</h4>
+      <ul>
+        <li><b>Кредит наличными</b> — до 5 000 000 ₽, срок до 7 лет</li>
+        <li><b>Рефинансирование</b> — объединение кредитов других банков в один с пониженной ставкой</li>
+        <li><b>Кредит под залог</b> — повышенная сумма под залог недвижимости/авто</li>
+        <li><b>Кредит для зарплатных клиентов</b> — специальные условия для тех, кто получает зарплату в банке</li>
+        <li><b>Кредит с господдержкой</b> — для отдельных категорий граждан</li>
+      </ul>
+      
+      <h4>🎬 Полный скрипт продажи</h4>
+      
+      <div class="dialog">
+        <div class="stage">Этап 1. Установление контакта</div>
+        <div class="manager">«Добрый день! Меня зовут [Имя], я специалист Банка Абсолют. Рада вас видеть! Подскажите, чем могу помочь сегодня?»</div>
+        <div class="client">«Хочу взять кредит на ремонт.»</div>
+        <div class="manager">«Отлично, вы по адресу! У нас сейчас очень интересные условия по кредитам на любые цели. Прежде чем расскажу детали, позвольте задать несколько вопросов — это поможет подобрать именно тот кредит, который подойдёт вам по всем параметрам и будет комфортным для вашего бюджета.»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 2. Выявление потребностей</div>
+        <div class="manager">«Подскажите, на какую сумму вы рассчитываете?»</div>
+        <div class="client">«Ну, тысяч 500-700.»</div>
+        <div class="manager">«Приняла. А на какой срок хотели бы взять — чтобы платёж был поменьше, или чтобы быстрее расплатиться?»</div>
+        <div class="client">«Чтобы платёж был комфортный, года на 3-4 наверное.»</div>
+        <div class="manager">«Поняла. И важный момент: у вас есть сейчас какие-то кредиты в других банках? Может быть, кредитные карты?»</div>
+        <div class="client">«Есть одна карта с долгом тысяч 150.»</div>
+        <div class="manager">«Поняла. Тогда у меня для вас есть отличное решение — мы можем не только дать новый кредит на ремонт, но и закрыть вашу кредитную карту с пониженной ставкой. Это называется рефинансирование — вы будете должны только одному банку, и платёж станет меньше. Хотите, рассчитаю?»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 3. Презентация продукта</div>
+        <div class="manager">«Смотрите, по вашим параметрам получается следующее: кредит 700 000 ₽ на 48 месяцев. Ежемесячный платёж — около 19 000 ₽. Это комфортно для бюджета? И смотрите, что интересно: если мы добавим рефинансирование вашей карты на 150 000 ₽, общая сумма будет 850 000 ₽, но платёж увеличится всего на 4 000 ₽ — то есть вы закрываете карту и получаете ещё 150 000 ₽ сверху на ремонт. И всё это по одной ставке, без скрытых комиссий и страховок-навязываний.»</div>
+        <div class="manager">«Решение принимается за 5 минут по двум документам — паспорт и СНИЛС. Деньги сразу на карту. Досрочное погашение в любой момент без комиссий и штрафов.»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 4. Работа с возражениями</div>
+        <div class="client">«Интересно, но я не хочу в долги влезать.»</div>
+        <div class="manager">«Понимаю ваши опасения — многие так чувствуют. Но посмотрите на ситуацию иначе: ремонт вы всё равно будете делать, вопрос только как. Если копить — это год-два, за которые цены вырастут. Если взять кредит — вы живёте в обновлённой квартире уже через месяц, а платёж 19 000 ₽ — это не больше 30% от дохода, то есть комфортно для бюджета. Кредит — это инструмент, главное использовать его с умом. И у нас есть возможность досрочного погашения в любой момент — если появятся деньги, закроете раньше и переплата будет меньше.»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 5. Закрытие сделки</div>
+        <div class="manager">«Давайте просто подадим заявку — это ни к чему не обязывает, вы узнаете свой лимит и точную ставку. Многие клиенты удивляются, сколько им одобряют. Паспорт с собой? Сейчас за 5 минут всё оформим, и вы увидите конкретное предложение.»</div>
+      </div>
+      
+      <h4>⚡ Отработка возражений — расширенная база</h4>
+      
+      <div class="objection">
+        <div class="objection-title">«Не хочу брать кредит — это кабала»</div>
+        <p>«Понимаю ваши опасения, это нормальная реакция. Но посмотрите: если грамотно подобрать сумму и срок, платёж будет комфортным — не больше 20-30% дохода. А цель, которую вы достигнете сейчас (ремонт, лечение, образование), принесёт пользу на годы вперёд. Кредит — это инструмент, как молоток: можно построить дом, а можно палец отбить — главное использовать с умом. Плюс у нас есть возможность досрочного погашения без комиссий — если появится возможность, закроете раньше. Давайте я рассчитаю комфортный для вас платёж, чтобы вы увидели цифры?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«Ставка высокая»</div>
+        <p>«Давайте посчитаем вместе: при сумме 500 000 ₽ и сроке 3 года ежемесячный платёж составит около X рублей. Это меньше, чем ежедневные траты на кофе и обеды. Плюс у нас нет скрытых комиссий и обязательных страховок — вы платите ровно то, что указано в договоре. А если вы зарплатный клиент или оформите страховку — ставка будет ещё ниже. Хотите, рассчитаю несколько вариантов с разными сроками, чтобы вы выбрали оптимальный?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«У меня уже есть кредиты»</div>
+        <p>«Тогда рассмотрите рефинансирование! Это наш хит — мы объединим все ваши кредиты в один с пониженной ставкой. Платёж станет меньше, а вы будете должны только одному банку — это удобнее. Плюс часто при рефинансировании можно взять сумму больше, чем текущие долги — разницу использовать на свои цели. Могу прямо сейчас рассчитать выгоду — сколько вы сэкономите за весь срок. Паспорт с собой?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«Мне могут отказать»</div>
+        <p>«Решение принимается за 5 минут по двум документам. Для зарплатных клиентов — упрощённые условия и выше вероятность одобрения. Давайте просто попробуем — это ни к чему не обязывает, а вы узнаете свой лимит. Многие клиенты удивляются, сколько им одобряют. А если вдруг откажут — я подскажу, как улучшить ситуацию и попробовать ещё раз через пару месяцев.»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«Подожду, пока накоплю сам»</div>
+        <p>«Понимаю стремление к финансовой независимости — это достойно уважения. Но посмотрите на ситуацию с другой стороны: пока вы копите — цены растут, а потребность остаётся. Ремонт через год будет стоить на 10-15% дороже. Кредит позволяет решить вопрос сейчас, а досрочное погашение без комиссий даст вам свободу в любой момент — если появятся деньги, закроете раньше и переплата будет минимальной. Давайте я рассчитаю вариант с комфортным платежом — возможно, вы удивитесь, насколько это доступно?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«Мне нужно посоветоваться с женой/мужем»</div>
+        <p>«Конечно, семейные решения нужно принимать вместе — это правильно. Давайте я подготовлю документы с расчётами, чтобы вы могли показать супруге/супругу все цифры. Могу также провести встречу с вами обоими — отвечу на все вопросы. Когда вам удобнее — сегодня вечером или на выходных?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«В другом банке предложили лучше»</div>
+        <p>«Интересно, а можете поделиться, какие условия вам предложили? Я сравню с нашими и честно скажу, где выгоднее. У нас часто есть скрытые преимущества: отсутствие комиссий, бесплатная страховка, бонусы для зарплатных клиентов — то, что не всегда видно на первый взгляд. Плюс у нас решение за 5 минут, а не за неделю. Давайте сравним по полной стоимости кредита — это самый честный показатель.»</p>
+      </div>
+    </div>
+    
+    <div id="credits-yur" class="tab-content">
+      <h4>Виды кредитов для бизнеса:</h4>
+      <ul>
+        <li><b>Кредит на пополнение оборотных средств</b> — до 150 млн ₽</li>
+        <li><b>Инвестиционный кредит</b> — на развитие, оборудование, строительство</li>
+        <li><b>Кредитная линия</b> — возобновляемая, под лимит</li>
+        <li><b>Овердрафт</b> — к расчётному счёту</li>
+        <li><b>Спецпрограммы</b> — для МСБ, госзаказа, приоритетных отраслей</li>
+        <li><b>Кредиты под залог</b> — недвижимости, оборудования, товаров в обороте</li>
+      </ul>
+      
+      <h4>🎬 Полный скрипт продажи</h4>
+      
+      <div class="dialog">
+        <div class="stage">Этап 1. Установление контакта</div>
+        <div class="manager">«Иван Иванович, добрый день! Это [Имя], Банк Абсолют, ваш персональный менеджер. Удобно сейчас говорить? Я звоню в рамках развития нашего сотрудничества — есть интересные предложения для вашего бизнеса.»</div>
+        <div class="client">«Да, слушаю.»</div>
+        <div class="manager">«Отлично. Изучил вашу компанию, вижу, что вы активно растёте, участвуете в госзакупках. Могу предложить несколько финансовых инструментов, которые помогут ускорить развитие без изъятия оборотных средств.»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 2. Выявление потребностей</div>
+        <div class="manager">«Подскажите, какие финансовые задачи сейчас перед вами стоят? Может быть, нужно обновление оборудования, расширение ассортимента или участие в крупных тендерах?»</div>
+        <div class="client">«Как раз думаем о новом оборудовании, но денег сразу нет.»</div>
+        <div class="manager">«Понял. А какой объём инвестиций рассматриваете — миллионы, десятки миллионов?»</div>
+        <div class="client">«Миллионов 10-15.»</div>
+        <div class="manager">«Отлично. И важный момент: вы готовы предоставить залог или рассматриваете беззалоговые варианты?»</div>
+        <div class="client">«Залога нет, хотелось бы без него.»</div>
+        <div class="manager">«Тогда у меня для вас есть конкретное решение — инвестиционный кредит с господдержкой под пониженную ставку. Давайте расскажу подробнее?»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 3. Презентация продукта</div>
+        <div class="manager">«Предлагаю инвестиционный кредит на 5 лет с господдержкой — ставка значительно ниже рыночной. При сумме 15 млн ₽ ежемесячный платёж будет комфортным для вашего бизнеса. Оборудование сразу работает и приносит доход, которым вы и погашаете кредит. По факту — оборудование само себя окупает. Плюс мы можем оформить банковскую гарантию для участия в тендерах — это расширит ваши возможности.»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 4. Работа с возражениями</div>
+        <div class="client">«Мы работаем на своих.»</div>
+        <div class="manager">«Понимаю, это отличная стратегия. Но кредитная линия — это не обязательно использование средств. Вы получаете одобренный лимит, а платите проценты только за фактически выбранную сумму. Это как финансовая подушка безопасности для бизнеса — когда появится выгодная возможность, вы сможете ей воспользоваться сразу, не отвлекая оборотные средства. Давайте просто оформим линию — это бесплатно, а пользоваться будете по необходимости.»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 5. Закрытие сделки</div>
+        <div class="manager">«Для действующих клиентов у нас упрощённый пакет документов. Я сам подготовлю заявку, вам нужно будет только подписать. Решение — за 3-5 рабочих дней. Когда вам удобно встретиться для подписания — на этой неделе?»</div>
+      </div>
+      
+      <h4>⚡ Отработка возражений</h4>
+      
+      <div class="objection">
+        <div class="objection-title">«Работаем на своих»</div>
+        <p>«Это отличная стратегия, и я её уважаю. Но кредитная линия — это не обязательно использование средств. Вы получаете одобренный лимит, а платите проценты только за фактически выбранную сумму. Это как финансовая подушка безопасности для бизнеса: когда появится выгодная возможность (скидка на сырьё, срочный заказ), вы сможете ей воспользоваться сразу, не отвлекая оборотные средства. Плюс кредитное плечо позволяет расти быстрее — то, что вы будете зарабатывать 2 года на своих, с кредитом можно сделать за полгода. Давайте просто оформим линию — это бесплатно, а пользоваться будете по необходимости.»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«Долго собирать документы»</div>
+        <p>«Для действующих клиентов — упрощённый пакет, большинство документов у нас уже есть. Для зарплатных проектов — ещё проще. Я сам подготовлю заявку, вам нужно будет только подписать. Решение — за 3-5 рабочих дней. А для сумм до 10 млн ₽ есть экспресс-программа с решением за 1 день. Давайте начнём с неё?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«Ставка высокая для бизнеса»</div>
+        <p>«Согласен, для бизнеса стоимость финансирования критична. Но у нас есть несколько способов её снизить: во-первых, господдержка для приоритетных отраслей — ставка может быть в 2-3 раза ниже. Во-вторых, предоставление залога снижает ставку на 2-3%. В-третьих, для зарплатных клиентов есть специальные условия. Давайте я рассчитаю несколько вариантов — вы увидите, какая реальная стоимость кредита получится именно для вашей компании.»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«Боимся долговой нагрузки»</div>
+        <p>«Понимаю, это разумный подход. Поэтому мы всегда рассчитываем кредитную нагрузку с учётом вашей финансовой модели — платёж не должен превышать 20-30% от чистой прибыли. Плюс мы можем структурировать кредит с аннуитетными платежами в начале и увеличением к концу срока — когда бизнес уже вырастет и доходы будут выше. Давайте я сделаю финансовую модель под ваш бизнес-план — вы увидите, что нагрузка комфортная.»</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ИПОТЕКА -->
+<div id="ipoteka" class="section">
+  <div class="card">
+    <h2>🏠 Ипотека</h2>
+    <a href="https://absolutbank.ru/personal/loans/mortgage/lichnyy-kabinet/" target="_blank" class="ext-link">🌐 Ипотека на сайте Банка Абсолют →</a>
+    
+    <h3>📋 Презентация продуктовой линейки</h3>
+    <p>Ипотечные программы Банка Абсолют для покупки жилья на первичном и вторичном рынках, с господдержкой и специальными программами.</p>
+    
+    <h4>Виды ипотечных программ:</h4>
+    <ul>
+      <li><b>Готовое жильё</b> — покупка на вторичном рынке</li>
+      <li><b>Новостройка</b> — покупка у застройщика-партнёра</li>
+      <li><b>Семейная ипотека</b> — с господдержкой для семей с детьми</li>
+      <li><b>IT-ипотека</b> — для сотрудников IT-компаний</li>
+      <li><b>Дальневосточная ипотека</b> — для ДФО</li>
+      <li><b>Рефинансирование</b> — снижение ставки по действующей ипотеке</li>
+      <li><b>Загородная недвижимость</b> — дом с участком</li>
+    </ul>
+    
+    <h4>🎬 Полный скрипт продажи</h4>
+    
+    <div class="dialog">
+      <div class="stage">Этап 1. Установление контакта</div>
+      <div class="manager">«Добрый день! Меня зовут [Имя], я ипотечный специалист Банка Абсолют. Рада вас видеть! Подскажите, вы рассматриваете покупку жилья?»</div>
+      <div class="client">«Да, думаем о квартире.»</div>
+      <div class="manager">«Отлично! У нас сейчас очень интересные программы, особенно с господдержкой. Прежде чем расскажу детали, позвольте задать несколько вопросов — это поможет подобрать программу с минимальной ставкой именно для вашей ситуации.»</div>
+    </div>
+    
+    <div class="dialog">
+      <div class="stage">Этап 2. Выявление потребностей</div>
+      <div class="manager">«Какое жильё рассматриваете — новостройку или вторичку?»</div>
+      <div class="client">«Пока не решили.»</div>
+      <div class="manager">«Поняла. А семья у вас какая — есть дети? Это важно, потому что для семей с детьми есть специальная программа с очень низкой ставкой.»</div>
+      <div class="client">«Есть ребёнок 3 года.»</div>
+      <div class="manager">«Отлично! Тогда вам точно подойдёт Семейная ипотека с господдержкой — ставка значительно ниже обычной. И ещё вопрос: у вас есть средства на первоначальный взнос?»</div>
+      <div class="client">«Есть немного, тысяч 500.»</div>
+      <div class="manager">«Приняла. И последнее: вы работаете по найму или у вас свой бизнес? Это важно для расчёта дохода.»</div>
+      <div class="client">«По найму, плюс жена в декрете.»</div>
+      <div class="manager">«Поняла вашу ситуацию. Смотрите, по вашим параметрам у меня есть несколько отличных вариантов...»</div>
+    </div>
+    
+    <div class="dialog">
+      <div class="stage">Этап 3. Презентация продукта</div>
+      <div class="manager">«Исходя из того, что вы рассказали, вам идеально подойдёт Семейная ипотека с господдержкой. Ставка значительно ниже обычной — вы сэкономите сотни тысяч рублей за весь срок. При стоимости квартиры 6 млн ₽ и первоначальном взносе 500 тысяч ежемесячный платёж будет около X рублей. Это комфортно для вашего бюджета? И смотрите, что ещё важно: вы можете использовать материнский капитал для увеличения первоначального взноса или досрочного погашения — это ещё больше снизит нагрузку.»</div>
+      <div class="manager">«Если рассматриваете новостройку — у нас есть застройщики-партнёры с дополнительными скидками. Если вторичку — тоже есть хорошие варианты. Давайте я сделаю расчёт по обоим вариантам, чтобы вы могли сравнить?»</div>
+    </div>
+    
+    <div class="dialog">
+      <div class="stage">Этап 4. Работа с возражениями</div>
+      <div class="client">«Ипотека — это на 20 лет, страшно.»</div>
+      <div class="manager">«Понимаю, звучит пугающе. Но посмотрите: во-первых, у нас есть возможность досрочного погашения без комиссий и ограничений — если появятся деньги, закроете раньше. Во-вторых, при инфляции платёж со временем становится всё менее значимым для бюджета — то, что сейчас кажется большой суммой, через 5-10 лет будет восприниматься иначе. В-третьих, вы не платите аренде, а работаете на себя — это инвестиция в собственное жильё. Аренда за 20 лет — это 5-7 млн ₽, которые вы отдаёте дяде. Ипотека — это ваши деньги, которые работают на вас.»</div>
+    </div>
+    
+    <div class="dialog">
+      <div class="stage">Этап 5. Закрытие сделки</div>
+      <div class="manager">«Давайте подадим предварительную заявку — это ни к чему не обязывает, вы узнаете свой лимит. Решение за 2-3 дня. После одобрения вы сможете спокойно выбирать квартиру, зная свой бюджет. Паспорт с собой? Сейчас заполним анкету за 15 минут.»</div>
+    </div>
+    
+    <h4>⚡ Отработка возражений — расширенная база</h4>
+    
+    <div class="objection">
+      <div class="objection-title">«Ипотека — это на 20-30 лет рабства»</div>
+      <p>«Понимаю, звучит пугающе. Но посмотрите на ситуацию с нескольких сторон. Во-первых, у нас есть возможность досрочного погашения без комиссий и ограничений — если появятся деньги, закроете раньше, и многие клиенты так и делают — выплачивают за 7-10 лет вместо 20. Во-вторых, при инфляции платёж со временем становится всё менее значимым для бюджета — то, что сейчас кажется большой суммой, через 5-10 лет будет восприниматься иначе. В-третьих, вы не платите аренде, а работаете на себя — это инвестиция в собственное жильё. Аренда за 20 лет — это 5-7 млн ₽, которые вы отдаёте дяде и никогда не вернёте. Ипотека — это ваши деньги, которые работают на вас. И главное: вы живёте в своём жилье, а не чужом.»</p>
+    </div>
+    
+    <div class="objection">
+      <div class="objection-title">«Нет на первоначальный взнос»</div>
+      <p>«Есть решения! Во-первых, можно использовать материнский капитал — если у вас есть дети, это значительная сумма. Во-вторых, жилищные сертификаты, субсидии для молодых семей, военных. В-третьих, можно взять потребительский кредит на первоначальный взнос — мы делаем это комплексно, одним пакетом. Плюс есть программы с низким ПВ от 10% — для квартиры за 6 млн это 600 тысяч, а не миллион. Давайте я рассчитаю несколько вариантов с разными размерами ПВ, чтобы вы увидели, что доступно?»</p>
+    </div>
+    
+    <div class="objection">
+      <div class="objection-title">«Ставка высокая, подожду снижения»</div>
+      <p>«Никто не знает, как поведутся ставки — они могут и вырасти. Сейчас вы фиксируете условия на весь срок — это гарантия. Плюс всегда можно сделать рефинансирование, если ставки упадут — мы это делаем бесплатно для своих клиентов. А пока — вы живёте в своём жилье, а не платите дяде аренду. За год аренды вы отдаёте 300-500 тысяч, которые никогда не вернутся. А за год ипотеки — гасите основной долг и становитесь ближе к своей квартире. Давайте посчитаем, сколько вы потеряете, если будете ждать год?»</p>
+    </div>
+    
+    <div class="objection">
+      <div class="objection-title">«Боюсь не потянуть платёж»</div>
+      <p>«Давайте подберём комфортный платёж — не больше 30% дохода. Можно увеличить срок, чтобы снизить ежемесячную нагрузку — например, не на 15, а на 20 лет, платёж будет меньше. Плюс рекомендую оформить страховку жизни и здоровья — она защитит вас в любой жизненной ситуации (болезнь, потеря работы), стоит всего X рублей в месяц. И ещё один момент: можно привлечь созаёмщиков — супруга/супругу, родителей — это увеличит одобренную сумму и снизит нагрузку на одного человека. Давайте рассчитаю комфортный для вас вариант?»</p>
+    </div>
+    
+    <div class="objection">
+      <div class="objection-title">«У меня нестабильный доход»</div>
+      <p>«Мы учитываем доходы по основному месту работы и по совместительству, а также доходы супруга/супруги. Можно привлечь созаёмщиков — родителей, родственников. Это увеличит одобренную сумму. Плюс если вы работаете как ИП или самозанятый — у нас есть специальные программы с упрощённым подтверждением дохода. И ещё: можно оформить ипотечные каникулы — если временно станет тяжело, банк даст отсрочку на 6 месяцев без штрафов. Давайте я рассчитаю с учётом всех ваших доходов?»</p>
+    </div>
+    
+    <div class="objection">
+      <div class="objection-title">«Боюсь, что квартиру не одобрят»</div>
+      <p>«Понимаю, это важный момент. У нас есть аккредитованные застройщики и объекты — по ним одобрение практически гарантировано. Если рассматриваете вторичку — я заранее проверю объект по всем параметрам (юридическая чистота, состояние дома, документы) и скажу, одобрят ли. Если вдруг не одобрят — я подскажу, какие объекты точно пройдут. Плюс мы работаем с разными объектами — найдём вариант, который устроит и вас, и банк.»</p>
+    </div>
+  </div>
+</div>
+
+<!-- КАРТЫ -->
+<div id="cards" class="section">
+  <div class="card">
+    <h2>💳 Банковские карты</h2>
+    <a href="https://www.absolutbank.ru/personal/cards/" target="_blank" class="ext-link">🌐 Карты на сайте Банка Абсолют →</a>
+    
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('cards-debet', this)">💰 Дебетовые карты</button>
+      <button class="tab-btn" onclick="showTab('cards-credit', this)">💳 Кредитные карты</button>
+    </div>
+    
+    <div id="cards-debet" class="tab-content active">
+      <h4>Виды дебетовых карт:</h4>
+      <ul>
+        <li><b>Абсолют-Карта</b> — базовая с кэшбэком и бесплатным обслуживанием</li>
+        <li><b>Премиальная карта</b> — повышенный кэшбэк, консьерж-сервис, приоритетное обслуживание</li>
+        <li><b>Пенсионная карта</b> — льготные условия для пенсионеров</li>
+        <li><b>Детская карта</b> — для подростков с контролем родителей</li>
+        <li><b>Карта с кэшбэком на любимые категории</b> — выбор категорий каждый месяц</li>
+      </ul>
+      
+      <h4>🎬 Полный скрипт продажи</h4>
+      
+      <div class="dialog">
+        <div class="stage">Этап 1. Установление контакта</div>
+        <div class="manager">«Добрый день! Подскажите, вы пользуетесь картой нашего банка?»</div>
+        <div class="client">«Да, есть одна.»</div>
+        <div class="manager">«Отлично! Тогда у меня для вас есть интересное предложение — мы обновили программу лояльности, и теперь вы можете получать повышенный кэшбэк на те категории, где тратите больше всего.»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 2. Выявление потребностей</div>
+        <div class="manager">«Подскажите, на что вы обычно тратите больше всего — продукты, транспорт, рестораны, покупки в интернете?»</div>
+        <div class="client">«В основном супермаркеты и бензин.»</div>
+        <div class="manager">«Отлично! Тогда вам идеально подойдёт наша новая карта с кэшбэком 5% на супермаркеты и 3% на АЗС. Это реальный возврат денег с ваших обычных трат.»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 3. Презентация продукта</div>
+        <div class="manager">«Смотрите: при тратах в супермаркетах 30 000 ₽ в месяц вы будете получать 1 500 ₽ кэшбэка. За год — 18 000 ₽. Это как бесплатный отпуск или новый телефон! Плюс обслуживание карты бесплатное при остатке от X рублей или тратах от Y в месяц. А для большинства наших клиентов карта получается бесплатной. Всё управление в приложении — можно смотреть кэшбэк, менять категории, блокировать карту в один клик.»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 4. Работа с возражениями</div>
+        <div class="client">«У меня уже есть карта другого банка.»</div>
+        <div class="manager">«Отлично! Наша карта может стать дополнительной с выгодными условиями именно в тех категориях, где вы тратите больше всего. Кэшбэк будет возвращать часть расходов — это чистая выгода, без дополнительных трат. Многие наши клиенты так и делают: основная карта для одних трат, наша — для других. В итоге получают максимальный кэшбэк со всех покупок.»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 5. Закрытие сделки</div>
+        <div class="manager">«Оформим карту? Это займёт 5 минут, и вы сразу получите её на руки. Или могу выпустить цифровую — начнёте пользоваться прямо сейчас через Apple Pay / Google Pay, а пластик привезёт курьер.»</div>
+      </div>
+      
+      <h4>⚡ Отработка возражений</h4>
+      
+      <div class="objection">
+        <div class="objection-title">«У меня уже есть карта другого банка»</div>
+        <p>«Отлично! Наша карта может стать дополнительной с выгодными условиями именно в тех категориях, где вы тратите больше всего. Кэшбэк будет возвращать часть расходов — это чистая выгода, без дополнительных трат. Многие наши клиенты так и делают: основная карта для одних трат, наша — для других. В итоге получают максимальный кэшбэк со всех покупок. Давайте я рассчитаю, сколько вы будете получать кэшбэка именно при ваших тратах?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«Платное обслуживание»</div>
+        <p>«Есть условия бесплатного обслуживания — при остатке от X рублей или тратах от Y в месяц. Для большинства клиентов карта получается бесплатной, а кэшбэк перекрывает любые возможные расходы. Плюс в первый год обслуживание часто бесплатное без условий — вы можете попробовать и оценить выгоду. Давайте рассчитаю, подходите ли вы под бесплатные условия?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«Не люблю копиться с картами»</div>
+        <p>«Понимаю. Но наша карта может стать основной — у нас сильная программа лояльности, бесплатные переводы, снятие в любых банкоматах. Плюс всё управление в удобном приложении. Многие клиенты переходят к нам полностью, потому что выгода очевидна. Давайте я покажу, как это работает, и вы решите — может, это будет та самая карта, которая заменит все остальные?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«Кэшбэк — это обман, всё равно обдерут»</div>
+        <p>«Понимаю, такое впечатление бывает. Но у нас всё прозрачно: кэшбэк начисляется рублями, а не баллами, которые непонятно как потратить. Вы видите его в приложении и можете вывести на карту или потратить в любых магазинах. Никаких скрытых условий. Давайте я покажу, как это работает на вашем телефоне — вы увидите реальные цифры?»</p>
+      </div>
+    </div>
+    
+    <div id="cards-credit" class="tab-content">
+      <h4>Виды кредитных карт:</h4>
+      <ul>
+        <li><b>Карта с грейс-периодом до 100 дней</b> — беспроцентное пользование</li>
+        <li><b>Карта с кэшбэком</b> — возврат до X% по покупкам</li>
+        <li><b>Премиальная кредитная</b> — повышенный лимит и привилегии</li>
+        <li><b>Карта 100 дней без %</b> — беспроцентный период на покупки и снятие наличных</li>
+      </ul>
+      
+      <h4>🎬 Полный скрипт продажи</h4>
+      
+      <div class="dialog">
+        <div class="stage">Этап 1-2. Контакт и выявление потребностей</div>
+        <div class="manager">«Вижу, вы активно пользуетесь банковскими услугами. Скажите, бывает ли такое, что деньги нужны "здесь и сейчас", а до зарплаты ещё далеко?»</div>
+        <div class="client">«Бывает, да.»</div>
+        <div class="manager">«Тогда у меня для вас отличное решение — кредитная карта с грейс-периодом 100 дней. Это как беспроцентный заём на 3 месяца.»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 3. Презентация продукта</div>
+        <div class="manager">«Смотрите, как это работает: вы пользуетесь деньгами банка до 100 дней без процентов. А свои деньги в это время держите на вкладе и получаете доход. По факту — банк вам платит за то, что вы пользуетесь его картой! Плюс кэшбэк до X% на покупки — это дополнительный возврат. Лимит до 1 000 000 ₽, решение за 5 минут.»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 4. Работа с возражениями</div>
+        <div class="client">«Боюсь влезть в долги.»</div>
+        <div class="manager">«Это разумно. Но кредитная карта — это не долг, а инструмент. Если гасить в грейс-период — процентов нет вообще. Многие клиенты используют её для ежедневных трат, а зарплату держат на вкладе — получают двойную выгоду. Плюс в приложении есть напоминания о платеже — вы никогда не пропустите дату. Давайте я покажу, как это работает?»</div>
+      </div>
+      
+      <div class="dialog">
+        <div class="stage">Этап 5. Закрытие сделки</div>
+        <div class="manager">«Оформим? Это займёт 5 минут, и вы сразу получите лимит. Можете начать пользоваться прямо сейчас через телефон, а пластик привезёт курьер.»</div>
+      </div>
+      
+      <h4>⚡ Отработка возражений</h4>
+      
+      <div class="objection">
+        <div class="objection-title">«Боюсь влезть в долги»</div>
+        <p>«Это разумно, и я уважаю такой подход. Но кредитная карта — это не долг, а инструмент. Если гасить в грейс-период — процентов нет вообще. Многие клиенты используют её для ежедневных трат, а зарплату держат на вкладе — получают двойную выгоду. Плюс в приложении есть автоматические уведомления и автоплатёж — вы всегда будете в курсе и никогда не пропустите платёж. Давайте я покажу, как настроить всё так, чтобы карта работала на вас, а не наоборот?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«Высокие проценты, если не успею погасить»</div>
+        <p>«Да, после грейс-периода проценты высокие — это правда. Поэтому важно либо гасить в льготный период, либо настроить напоминания. В приложении есть автоматические уведомления за 3 дня до платежа, за день, в день платежа — вы точно не пропустите. Плюс можно настроить автоплатёж — банк сам будет списывать нужную сумму. И ещё: если вдруг не получается погасить полностью — можно внести минимальный платёж и не портить кредитную историю. Давайте я покажу, как всё настроить?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«У меня уже есть кредитка»</div>
+        <p>«Отлично! Давайте сравним условия — возможно, у нас грейс-период длиннее или кэшбэк выше. Многие клиенты переходят к нам именно из-за выгоды. Плюс можно иметь две карты — одну для одних трат, другую для других, и получать кэшбэк с обеих. Давайте я рассчитаю, сколько вы будете получать кэшбэка именно при ваших тратах?»</p>
+      </div>
+      
+      <div class="objection">
+        <div class="objection-title">«Мне могут не одобрить»</div>
+        <p>«Для зарплатных клиентов и действующих клиентов банка одобрение практически гарантировано. Решение за 5 минут по двум документам. Давайте просто попробуем — это ни к чему не обязывает, а вы узнаете свой лимит. Многие клиенты удивляются, сколько им одобряют.»</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- НСЖ -->
+<div id="nszh" class="section">
+  <div class="card">
+    <h2>🛡️ Накопительное страхование жизни (НСЖ)</h2>
+    <a href="https://absolutbank.ru/personal/insurance/nakopitelnoe-strakhovanie-zhizni/" target="_blank" class="ext-link">🌐 Страхование на сайте Банка Абсолют →</a>
+    
+    <h3>📋 Презентация продукта</h3>
+    <p>НСЖ — это уникальный продукт, сочетающий <b>накопление средств</b>, <b>страховую защиту</b> и <b>налоговую выгоду</b>. Клиент регулярно вносит взносы, а по окончании программы получает накопленную сумму + доход + защиту на весь срок.</p>
+    
+    <h4>Ключевые преимущества:</h4>
+    <ul>
+      <li>✅ <b>Гарантированный доход</b> — фиксированная доходность по договору</li>
+      <li>✅ <b>Страховая защита</b> — жизнь и здоровье застрахованы на всю сумму</li>
+      <li>✅ <b>Налоговый вычет 13%</b> — возврат НДФЛ с уплаченных взносов (до 15 600 ₽ в год, до 52 000 ₽ по новым лимитам)</li>
+      <li>✅ <b>Защита от взысканий</b> — средства не подлежат разделу и аресту</li>
+      <li>✅ <b>Наследование</b> — переход выгодоприобретателю без наследства</li>
+      <li>✅ <b>Не декларируется</b> — не нужно указывать в справках о доходах</li>
+    </ul>
+    
+    <h4>🎬 Полный скрипт продажи</h4>
+    
+    <div class="dialog">
+      <div class="stage">Этап 1. Установление контакта</div>
+      <div class="manager">«Добрый день! Подскажите, вы рассматриваете варианты накопления или инвестирования свободных средств?»</div>
+      <div class="client">«Да, думаю, куда положить.»</div>
+      <div class="manager">«Отлично! У меня есть предложение интереснее вклада — программа НСЖ. Кроме дохода вы получаете страховую защиту и налоговый вычет 13% — суммарная выгода значительно выше.»</div>
+    </div>
+    
+    <div class="dialog">
+      <div class="stage">Этап 2. Выявление потребностей</div>
+      <div class="manager">«Подскажите, какую сумму вы готовы ежегодно направлять на накопления?»</div>
+      <div class="client">«Тысяч 100-200, наверное.»</div>
+      <div class="manager">«Отлично. И на какой срок готовы разместить — 3, 5, 10 лет?»</div>
+      <div class="client">«Лет на 5, наверное.»</div>
+      <div class="manager">«Приняла. И важный момент: вы официально работаете и платите НДФЛ?»</div>
+      <div class="client">«Да, по белому.»</div>
+      <div class="manager">«Отлично! Тогда вы можете получать налоговый вычет 13% — это значительная дополнительная выгода. Давайте рассчитаю конкретные цифры?»</div>
+    </div>
+    
+    <div class="dialog">
+      <div class="stage">Этап 3. Презентация продукта</div>
+      <div class="manager">«Смотрите, по вашим параметрам: ежегодный взнос 150 000 ₽ в течение 5 лет. Всего внесёте 750 000 ₽. На конец программы получите 900 000 ₽ — это с учётом гарантированного дохода. Плюс налоговый вычет: 13% от 150 000 ₽ × 5 лет = 97 500 ₽ возврата от государства. Итого ваша выгода: 150 000 ₽ дохода + 97 500 ₽ вычета = 247 500 ₽. Плюс на весь срок вы застрахованы на 900 000 ₽ — если что-то случится, семья получит всю сумму. Это выгоднее любого вклада!»</div>
+      <div class="manager">«Давайте я покажу расчёт на калькуляторе — вы увидите все цифры наглядно и сможете сравнить с обычным вкладом.»</div>
+    </div>
+    
+    <div class="dialog">
+      <div class="stage">Этап 4. Работа с возражениями</div>
+      <div class="client">«Это не выгодно, вклад проще.»</div>
+      <div class="manager">«Давайте сравним на цифрах. Вклад: ставка 15% на 150 000 ₽ = 22 500 ₽ дохода за год, за 5 лет — около 112 000 ₽. НСЖ: тот же взнос + налоговый вычет 19 500 ₽ в год + страховая защита на 900 000 ₽. Итого выгода НСЖ — 247 500 ₽ + защита. Почувствуйте разницу! Плюс средства по НСЖ не делятся при разводе и не подлежат аресту — это дополнительная защита ваших накоплений.»</div>
+    </div>
+    
+    <div class="dialog">
+      <div class="stage">Этап 5. Закрытие сделки</div>
+      <div class="manager">«Оформим программу? Это займёт 20 минут, нужен только паспорт. И помните: налоговый вычет можно получить только за текущий год, если оформите сейчас — вернёте 19 500 ₽ уже в следующем году. Начинаем?»</div>
+    </div>
+    
+    <h4>⚡ Отработка возражений — расширенная база</h4>
+    
+    <div class="objection">
+      <div class="objection-title">«Это не выгодно, вклад проще»</div>
+        <p>«Давайте сравним на конкретных цифрах. Вклад: ставка 15% на 150 000 ₽ = 22 500 ₽ дохода за год, за 5 лет с учётом сложного процента — около 112 000 ₽. НСЖ: тот же взнос + налоговый вычет 19 500 ₽ в год (это 97 500 ₽ за 5 лет) + страховая защита на 900 000 ₽. Итого выгода НСЖ — 247 500 ₽ + защита. Почувствуйте разницу! Плюс средства по НСЖ не делятся при разводе и не подлежат аресту — это дополнительная защита ваших накоплений. Давайте я покажу расчёт на калькуляторе — цифры говорят сами за себя.»</p>
+    </div>
+    
+    <div class="objection">
+      <div class="objection-title">«Деньги заморожены на годы»</div>
+      <p>«Понимаю, это кажется ограничением. Но посмотрите на программу с другой стороны: во-первых, она и рассчитана на долгосрочное накопление — это её сила, именно дисциплина регулярных взносов помогает накопить значительную сумму, которую сложно собрать просто так. Во-вторых, есть возможность выкупной суммы при досрочном расторжении — вы не теряете всё. В-третьих, именно "заморозка" защищает вас от самих себя — от спонтанных трат. Многие клиенты благодарят нас за то, что мы помогли им накопить на мечту, которую они иначе бы никогда не реализовали. Давайте подумаем, какую цель вы хотите достичь — и программа станет не ограничением, а инструментом достижения мечты.»</p>
+    </div>
+    
+    <div class="objection">
+      <div class="objection-title">«Не доверяю страховым компаниям»</div>
+      <p>«Понимаю ваши опасения — в 90-е было много негативного опыта. Но ситуация изменилась кардинально. НСЖ в Банке Абсолют — это продукт надёжной страховой компании-партнёра с многолетней историей и высокими рейтингами. Договор имеет юридическую силу, все условия прописаны и регулируются государством. Плюс государство поддерживает этот инструмент через налоговые льготы — это знак доверия на самом высоком уровне. Давайте я покажу вам договор, рейтинги компании и отзывы клиентов — вы увидите, что это надёжный инструмент.»</p>
+    </div>
+    
+    <div class="objection">
+      <div class="objection-title">«У меня нет лишних денег»</div>
+      <p>«Программа гибкая — можно начать с небольшого взноса, например 30 000 ₽ в год. Это всего 2 500 ₽ в месяц — меньше, чем подписка на сервисы или пара походов в кафе. А налоговый вычет частично вернёт эти средства — по факту ваши реальные затраты будут ещё меньше. Главное — начать. Многие наши клиенты начинали с малых сумм, а потом увеличивали взносы, когда видели, как растёт их накопление. Давайте начнём с комфортной для вас суммы?»</p>
+    </div>
+    
+    <div class="objection">
+      <div class="objection-title">«Мне нужно подумать»</div>
+      <p>«Конечно, решение важное. Давайте я прямо сейчас рассчитаю вашу персональную выгоду с учётом налогового вычета — вы увидите конкретные цифры. И помните: налоговый вычет можно получить только за текущий год, если оформите сейчас — вернёте деньги уже в следующем. Если отложить на месяц — потеряете часть вычета за этот год. Давайте я распечатаю расчёт, вы дома спокойно посмотрите, а завтра созвонимся и примем решение?»</p>
+    </div>
+    
+    <div class="objection">
+      <div class="objection-title">«Я уже оформлял НСЖ, был негативный опыт»</div>
+      <p>«Понимаю, это неприятный опыт. Возможно, вам не объяснили условия или был другой продукт (например, ИСЖ с инвестиционными рисками). Наша программа — классическое НСЖ с гарантированным доходом, без инвестиционных рисков. Все условия прописаны в договоре, доходность фиксирована. Давайте я покажу договор и все условия — вы увидите разницу. И если что-то будет непонятно — я подробно объясню каждый пункт.»</p>
+    </div>
+    
+    <div class="objection">
+      <div class="objection-title">«Лучше вложу в бизнес / акции / недвижимость»</div>
+      <p>«Отличные идеи, и они могут быть очень доходными. Но у каждого инструмента свои риски: бизнес может прогореть, акции — упасть, недвижимость — не ликвидна. НСЖ — это про стабильность и гарантию. Я предлагаю не выбирать что-то одно, а комбинировать: основу портфеля — в НСЖ для надёжности и налоговой выгоды, часть — в более рисковых инструментах для роста. Такой подход защищает от всех рисков. Какой процент от средств вы готовы разместить в надёжный инструмент с гарантией?»</p>
+    </div>
+  </div>
+</div>
+
+<!-- СТРАХОВАНИЕ -->
+<div id="insurance" class="section">
+  <div class="card">
+    <h2>🛡️ Страхование (Имущество, Жизнь, Путешествия)</h2>
+    <a href="https://www.absolutbank.ru/personal/insurance/" target="_blank" class="ext-link">🌐 Страхование на сайте Банка Абсолют →</a>
+    
+    <h3>📋 Презентация продуктовой линейки</h3>
+    <ul>
+      <li><b>Страхование имущества</b> — квартиры, дома, дачи</li>
+      <li><b>Страхование жизни и здоровья</b> — от несчастных случаев</li>
+      <li><b>Страхование путешественников</b> — для выездов за рубеж</li>
+      <li><b>Страхование авто</b> — ОСАГО, КАСКО</li>
+      <li><b>Страхование ипотеки</b> — обязательное для заёмщиков</li>
+    </ul>
+    
+    <h4>🎬 Полный скрипт продажи (страховка квартиры)</h4>
+    
+    <div class="dialog">
+      <div class="stage">Этап 1-2. Контакт и выявление потребностей</div>
+      <div class="manager">«Добрый день! Подскажите, у вас есть собственная квартира?»</div>
+      <div class="client">«Да.»</div>
+      <div class="manager">«А вы её страховали когда-нибудь?»</div>
+      <div class="client">«Нет, не думал об этом.»</div>
+      <div class="manager">«Понимаю, многие так считают. Но посмотрите: у вас дорогой ремонт, современная техника, ценные вещи. А риски вокруг — соседи могут затопить, пожар, кража. У меня для вас есть решение, которое защитит всё это за символическую сумму.»</div>
+    </div>
+    
+    <div class="dialog">
+      <div class="stage">Этап 3. Презентация продукта</div>
+      <div class="manager">«Смотрите: страховка квартиры стоимостью 5 млн ₽ обойдётся всего в X тысяч рублей в год. Это 200-300 ₽ в месяц — меньше чашки кофе в день. Зато при любом страховом случае (потоп, пожар, кража) вы получите полную компенсацию. Плюс есть расширенные программы — с защитой от несчастных случаев, гражданской ответственности перед соседями. Оформим за 5 минут, полис сразу на руки.»</div>
+    </div>
+    
+    <div class="dialog">
+      <div class="stage">Этап 4. Возражения</div>
+      <div class="client">«Со мной такого не случится.»</div>
+      <div class="manager">«Хочется в это верить. Но статистика говорит: каждый год в России происходит около 500 000 страховых случаев по квартирам. И чаще всего это не пожары, а обычные потопы от соседей. Один такой случай может обойтись в 300-500 тысяч ₽ ремонта. А страховка стоит в 100 раз меньше. Это как лотерейный билет, где вы точно знаете, что выиграете — спокойствие и защиту.»</div>
+    </div>
+    
+    <div class="dialog">
+      <div class="stage">Этап 5. Закрытие</div>
+      <div class="manager">«Оформим? Это займёт 5 минут, нужен только паспорт. Полис сразу на руки — можете повесить на холодильник для спокойствия.»</div>
+    </div>
+    
+    <h4>⚡ Отработка возражений</h4>
+    
+    <div class="objection">
+      <div class="objection-title">«Со мной такого не случится»</div>
+      <p>«Хочется в это верить. Но статистика говорит: каждый год в России происходит около 500 000 страховых случаев по квартирам. И чаще всего это не пожары, а обычные потопы от соседей. Один такой случай может обойтись в 300-500 тысяч ₽ ремонта. А страховка стоит в 100 раз меньше. Это как лотерейный билет, где вы точно знаете, что выиграете — спокойствие и защиту.»</p>
+    </div>
+    
+    <div class="objection">
+      <div class="objection-title">«Дорого»</div>
+      <p>«Давайте посчитаем: в месяц это 200-300 ₽ — меньше чашки кофе в день. А защита — на миллионы. Если разбить на дни — это 10 рублей в день. За 10 рублей вы спите спокойно, зная, что ваша квартира защищена. Согласитесь, это очень дёшево за такое спокойствие?»</p>
+    </div>
+    
+    <div class="objection">
+      <div class="objection-title">«Не верю, что выплатят»</div>
+      <p>«Понимаю, такое впечатление бывает. Но у нас всё прозрачно: страховая компания с высокими рейтингами, все условия прописаны в договоре, выплаты происходят в 95% случаев. Давайте я покажу вам статистику выплат и отзывы клиентов — вы увидите, что это надёжный инструмент.»</p>
+    </div>
+  </div>
+</div>
+
+<!-- БАНКОВСКИЕ ГАРАНТИИ -->
+<div id="garantii" class="section">
+  <div class="card">
+    <h2>📜 Банковские гарантии</h2>
+    <a href="https://absolutbank.ru/msb/guarantees/" target="_blank" class="ext-link">🌐 Банковские гарантии на сайте Банка Абсолют →</a>
+    
+    <h3>📋 Презентация продукта</h3>
+    <p>Банковская гарантия — это обязательство банка выплатить деньги бенефициару, если клиент не исполнит свои обязательства по контракту. Незаменимый инструмент для участия в госзакупках и коммерческих тендерах.</p>
+    
+    <h4>Виды гарантий:</h4>
+    <ul>
+      <li><b>Тендерная гарантия</b> — для участия в закупках (44-ФЗ, 223-ФЗ)</li>
+      <li><b>Гарантия исполнения контракта</b> — обеспечение исполнения обязательств</li>
+      <li><b>Гарантия возврата аванса</b> — обеспечение полученного аванса</li>
+      <li><b>Таможенная гарантия</b> — для ВЭД</li>
+      <li><b>Налоговая гарантия</b> — для получения налоговых вычетов</li>
+    </ul>
+    
+    <h4>🎬 Полный скрипт продажи</h4>
+    
+    <div class="dialog">
+      <div class="stage">Этап 1. Установление контакта</div>
+      <div class="manager">«Иван Иванович, добрый день! Это [Имя], Банк Абсолют. Звоню по поводу вашего участия в госзакупках — есть интересное предложение, которое расширит ваши возможности.»</div>
+      <div class="client">«Слушаю.»</div>
+      <div class="manager">«Вижу, что вы участвуете в тендерах. Могу предложить банковскую гарантию с оформлением за 1 день и ставкой от X% — это позволит вам участвовать в более крупных тендерах без изъятия оборотных средств.»</div>
+    </div>
+    
+    <div class="dialog">
+      <div class="stage">Этап 2. Выявление потребностей</div>
+      <div class="manager">«Подскажите, в каких закупках вы сейчас участвуете? Какие суммы обеспечения требуются?»</div>
+      <div class="client">«В основном до 5 млн, обеспечение 100-200 тысяч.»</div>
+      <div class="manager">«Понял. А вы сейчас обеспечиваете деньгами или уже используете гарантии?»</div>
+      <div class="client">«Деньгами блокируем.»</div>
+      <div class="manager">«Тогда у меня для вас есть отличное решение, которое освободит ваши оборотные средства и позволит участвовать в более крупных тендерах.»</div>
+    </div>
+    
+    <div class="dialog">
+      <div class="stage">Этап 3. Презентация продукта</div>
+      <div class="manager">«Смотрите: вместо блокировки 200 тысяч ₽ на счёте вы получаете банковскую гарантию, которая стоит всего X тысяч ₽. Это в разы дешевле. А ваши 200 тысяч продолжают работать в обороте и приносить прибыль. Оформление за 1 день, все документы онлайн. Плюс мы аккредитованы на всех основных электронных площадках — гарантия принимается везде.»</div>
+    </div>
+    
+    <div class="dialog">
+      <div class="stage">Этап 4. Возражения</div>
+      <div class="client">«Дорого, лучше обеспечить деньгами.»</div>
+      <div class="manager">«Давайте посчитаем. Обеспечение деньгами — это заморозка 200 тысяч ₽, которые не работают. Если бы эти деньги работали в вашем бизнесе с рентабельностью 20% в год — вы теряли бы 40 тысяч ₽ прибыли. Гарантия стоит всего X тысяч ₽ — это в разы дешевле. А ваши деньги продолжают работать в обороте и приносить прибыль. Плюс с гарантией вы можете участвовать в тендерах с большим обеспечением — то есть зарабатывать больше. Давайте рассчитаю вашу персональную выгоду?»</div>
+    </div>
+    
+    <div class="dialog">
+      <div class="stage">Этап 5. Закрытие</div>
+      <div class="manager">«Давайте подадим заявку на ближайшую гарантию? Это бесплатно и ни к чему не обязывает. Решение за 1 день — если тендер горит, начинаем сегодня, завтра уже получите гарантию.»</div>
+    </div>
+    
+    <h4>⚡ Отработка возражений</h4>
+    
+    <div class="objection">
+      <div class="objection-title">«Дорого, лучше обеспечить деньгами»</div>
+      <p>«Давайте посчитаем. Обеспечение деньгами — это заморозка X рублей, которые не работают. Если бы эти деньги работали в вашем бизнесе с рентабельностью 20% в год — вы теряли бы Y рублей прибыли. Гарантия стоит всего Z рублей — это в разы дешевле. А ваши деньги продолжают работать в обороте и приносить прибыль. Плюс с гарантией вы можете участвовать в тендерах с большим обеспечением — то есть зарабатывать больше. Давайте рассчитаю вашу персональную выгоду?»</p>
+    </div>
+    
+    <div class="objection">
+      <div class="objection-title">«Долго оформлять, тендер скоро»</div>
+      <p>«У нас экспресс-оформление за 1 день для проверенных клиентов. Для новых — до 3 дней. Все документы можно подать онлайн через клиент-банк. Если тендер горит — начинаем сегодня, завтра уже получите гарантию. Давайте прямо сейчас подадим заявку — я сам всё подготовлю, вам нужно только подписать.»</p>
+    </div>
+    
+    <div class="objection">
+      <div class="objection-title">«Мне могут отказать»</div>
+      <p>«Мы работаем с компаниями любого размера — от ИП до крупных корпораций. Даже при отказе в полном обеспечении можем предложить частичное или комбинированное решение. Давайте просто подадим заявку — это бесплатно и ни к чему не обязывает. А мы уже по факту посмотрим, какие варианты доступны именно для вашей компании.»</p>
+    </div>
+    
+    <div class="objection">
+      <div class="objection-title">«У меня уже есть банк-партнёр»</div>
+      <p>«Отлично! Но иметь второго банк-партнёра для гарантий — это диверсификация рисков и возможность сравнивать условия. Часто клиенты находят у нас условия выгоднее, особенно по скорости оформления. Плюс у нас есть лимит — если в одном банке он исчерпан, второй банк даст дополнительные возможности. Давайте сравним — вы ничего не теряете, а выгоду можете получить значительную.»</p>
+    </div>
+  </div>
+</div>
+
+<!-- РКО -->
+<div id="rko" class="section">
+  <div class="card">
+    <h2>🏦 Расчётно-кассовое обслуживание (РКО)</h2>
+    <a href="https://absolutbank.ru/msb/money-products/" target="_blank" class="ext-link">🌐 РКО на сайте Банка Абсолют →</a>
+    
+    <h3>📋 Презентация продукта</h3>
+    <p>РКО — это базовый продукт для любого бизнеса. Банк Абсолют предлагает современные решения с бесплатным открытием, удобным онлайн-банком и интеграцией с популярными сервисами.</p>
+    
+    <h4>Тарифы:</h4>
+    <ul>
+      <li><b>«Старт»</b> — для начинающих ИП и ООО, бесплатное обслуживание</li>
+      <li><b>«Развитие»</b> — для растущего бизнеса</li>
+      <li><b>«Максимум»</b> — для активного бизнеса с большим оборотом</li>
+      <li><b>«Индивидуальный»</b> — для крупного бизнеса</li>
+    </ul>
+    
+    <h4>Преимущества:</h4>
+    <ul>
+      <li>Бесплатное открытие счёта</li>
+      <li>Онлайн-банк и мобильное приложение</li>
+      <li>Интеграция с 1С, СБИС, Контур</li>
+      <li>Быстрые платежи через СБП</li>
+      <li>Электронный документооборот</li>
+      <li>Бесплатная регистрация бизнеса</li>
+      <li>Бонусы партнёров (бухгалтерия, реклама)</li>
+    </ul>
+    
+    <h4>🎬 Полный скрипт продажи</h4>
+    
+    <div class="dialog">
+      <div class="stage">Этап 1. Установление контакта</div>
+      <div class="manager">«Добрый день! Подскажите, вы ведёте бизнес или только планируете открыть?»</div>
+      <div class="client">«Только открываю.»</div>
+      <div class="manager">«Поздравляю с началом своего дела! У меня для вас отличное предложение — мы не только откроем счёт бесплатно, но и поможем с регистрацией ИП/ООО. Плюс бонусы для стартапов.»</div>
+    </div>
+    
+    <div class="dialog">
+      <div class="stage">Этап 2. Выявление потребностей</div>
+      <div class="manager">«Подскажите, какой вид деятельности? Планируете работать с физлицами или юрлицами? Какие обороты ожидаете?»</div>
+      <div class="client">«Интернет-магазин, работаю с физлицами, обороты пока небольшие.»</div>
+      <div class="manager">«Отлично! Тогда вам идеально подойдёт тариф "Старт" — бесплатное обслуживание, бесплатные платежи контрагентам в пределах лимита, эквайринг для приёма оплат на сайте. Плюс у нас есть интеграция с популярными платформами для интернет-магазинов.»</div>
+    </div>
+    
+    <div class="dialog">
+      <div class="stage">Этап 3. Презентация продукта</div>
+      <div class="manager">«Смотрите, что вы получаете: бесплатное открытие счёта за 1 день, бесплатное обслуживание в первый год, онлайн-банк с мобильным приложением, интеграция с 1С и СБИС, быстрые платежи через СБП с низкой комиссией. Плюс бонусы: бесплатная бухгалтерия на 3 месяца, скидки на рекламу, консультации юристов. Всё, что нужно стартапу на первом этапе.»</div>
+    </div>
+    
+    <div class="dialog">
+      <div class="stage">Этап 4. Возражения</div>
+      <div class="client">«Меня всё устраивает в текущем банке.»</div>
+      <div class="manager">«Рад за вас! Но иметь второй счёт — это всегда полезно: диверсификация рисков, сравнение условий, возможность манёвра. Перевести часть оборотов к нам можно постепенно, без стресса. А открытие у нас бесплатное — вы ничего не теряете, а получить можете много. Давайте просто откроем счёт — посмотрите, как у нас всё устроено, и решите, нужно ли переводить обороты.»</div>
+    </div>
+    
+    <div class="dialog">
+      <div class="stage">Этап 5. Закрытие</div>
+      <div class="manager">«Откроем счёт? Это займёт 15 минут, нужен только паспорт. Счёт будет готов в тот же день. Плюс поможем с регистрацией бизнеса, если нужно.»</div>
+    </div>
+    
+    <h4>⚡ Отработка возражений</h4>
+    
+    <div class="objection">
+      <div class="objection-title">«Меня всё устраивает в текущем банке»</div>
+      <p>«Рад за вас! Но иметь второй счёт — это всегда полезно: диверсификация рисков (если один банк "заболеет", второй работает), сравнение условий, возможность манёвра. Перевести часть оборотов к нам можно постепенно, без стресса. А открытие у нас бесплатное — вы ничего не теряете, а получить можете много. Давайте просто откроем счёт — посмотрите, как у нас всё устроено, и решите, нужно ли переводить обороты.»</p>
+    </div>
+    
+    <div class="objection">
+      <div class="objection-title">«Не хочу разбираться в новом банке»</div>
+      <p>«Мы всё сделаем за вас: поможем с переносом, настроим интеграцию с вашей 1С, обучим работе в онлайн-банке. Персональный менеджер всегда на связи. Переход займёт 1-2 дня, вы даже не заметите разницы. Плюс у нас очень интуитивный интерфейс — разберётесь за 10 минут.»</p>
+    </div>
+    
+    <div class="objection">
+      <div class="objection-title">«Дорогое обслуживание»</div>
+      <p>«Давайте сравним тарифы. У нас есть тариф с бесплатным обслуживанием при определённом обороте. Плюс нет скрытых комиссий, а за открытие счёта вы не платите. Могу рассчитать стоимость именно для вашего бизнеса — часто оказывается, что у нас дешевле, чем кажется на первый взгляд.»</p>
+    </div>
+    
+    <div class="objection">
+      <div class="objection-title">«Я только начинаю, рано думать о банке»</div>
+      <p>«Как раз сейчас самое время! У нас есть спецтариф для стартапов с бесплатным обслуживанием в первый год. Плюс поможем с регистрацией ИП/ООО бесплатно. Начнёте с нуля с правильным банком-партнёром, который будет расти вместе с вами. И бонусы для новичков — бухгалтерия, консультации — сэкономят вам много денег на старте.»</p>
+    </div>
+  </div>
+</div>
+
+<div id="sales" class="section">
+  <div class="card">
+    <h2>📊 Учёт продаж за текущий месяц</h2>
+    <p>Внесите данные по проданным продуктам и установите свои планы. Данные сохраняются автоматически в браузере.</p>
+    
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="number" id="stat-total">0</div>
+        <div class="label">Всего продаж</div>
+      </div>
+      <div class="stat-card">
+        <div class="number" id="stat-month">Июль 2026</div>
+        <div class="label">Текущий месяц</div>
+      </div>
+      <div class="stat-card">
+        <div class="number" id="stat-plan-total">0</div>
+        <div class="label">Общий план</div>
+      </div>
+      <div class="stat-card">
+        <div class="number" id="stat-percent">0%</div>
+        <div class="label">Выполнение</div>
+      </div>
+    </div>
+    
+    <table class="sales-table">
+      <thead>
+        <tr>
+          <th>Продукт</th>
+          <th>План (шт.)</th>
+          <th>Факт (шт.)</th>
+          <th>Выполнение</th>
+          <th>Прогресс</th>
+        </tr>
+      </thead>
+      <tbody id="sales-tbody">
+      </tbody>
+    </table>
+    
+    <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+      <button class="calc-btn" onclick="saveSales()"> Сохранить</button>
+      <button class="calc-btn" onclick="resetSales()" style="background: var(--text-secondary);">🗑️ Сбросить всё</button>
+      <button class="calc-btn" onclick="exportSales()" style="background: var(--success);">📤 Экспорт в файл</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// Навигация между секциями
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// Табы
+function showTab(id, btn) {
+  const parent = btn.closest('.card');
+  parent.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// Обновление значения слайдера
+function updateSliderValue() {
+  const slider = document.getElementById('nszh-slider');
+  const value = slider.value;
+  document.getElementById('slider-value').textContent = `${value}% на НСЖ | ${100-value}% на вклад`;
+}
+
+// Калькулятор вкладов - НОВЫЙ
+function calcVkladNew() {
+  const sum = parseFloat(document.getElementById('vklad-sum-new').value) || 0;
+  const term = parseInt(document.getElementById('vklad-term-new').value) || 12;
+  const rate = parseFloat(document.getElementById('vklad-type').value) || 13.6;
+  const cap = document.getElementById('vklad-cap-new').checked;
+  
+  let percent = 0;
+  if (cap) {
+    const monthlyRate = rate / 100 / 12;
+    let balance = sum;
+    for (let i = 0; i < term; i++) {
+      balance = balance * (1 + monthlyRate);
+    }
+    percent = balance - sum;
+  } else {
+    percent = sum * (rate / 100) * (term / 12);
+  }
+  
+  const total = sum + percent;
+  const effRate = cap ? ((Math.pow(1 + rate/100/12, 12) - 1) * 100).toFixed(2) : rate;
+  const monthIncome = percent / term;
+  
+  document.getElementById('vklad-percent-new').textContent = formatMoney(percent);
+  document.getElementById('vklad-total-new').textContent = formatMoney(total);
+  document.getElementById('vklad-eff-rate-new').textContent = effRate + '%';
+  document.getElementById('vklad-month-new').textContent = formatMoney(monthIncome);
+}
+
+// Калькулятор НСЖ - НОВЫЙ
+function calcNszhNew() {
+  const totalSum = parseFloat(document.getElementById('nszh-total-sum').value) || 0;
+  const slider = document.getElementById('nszh-slider');
+  const nszhPercent = parseInt(slider.value);
+  const vkladPercent = 100 - nszhPercent;
+  const term = parseInt(document.getElementById('nszh-term-new').value) || 2;
+  const nszhRate = parseFloat(document.getElementById('nszh-rate-new').value) / 100 || 0.09;
+  const vkladRate = parseFloat(document.getElementById('vklad-rate-new').value) / 100 || 0.12;
+  const vychetOn = document.getElementById('nszh-vychet-new').checked;
+  
+  const nszhAmount = totalSum * (nszhPercent / 100);
+  const vkladAmount = totalSum * (vkladPercent / 100);
+  
+  // Расчёт НСЖ
+  let nszhBalance = 0;
+  for (let i = 0; i < term; i++) {
+    nszhBalance = (nszhBalance + nszhAmount/term) * (1 + nszhRate);
+  }
+  const nszhIncome = nszhBalance - nszhAmount;
+  
+  // Расчёт вклада
+  let vkladBalance = 0;
+  for (let i = 0; i < term; i++) {
+    vkladBalance = (vkladBalance + vkladAmount/term) * (1 + vkladRate);
+  }
+  const vkladIncome = vkladBalance - vkladAmount;
+  
+  // Налоговый вычет
+  const maxVychetBase = 120000;
+  const vychetPerYear = Math.min(nszhAmount/term, maxVychetBase) * 0.13;
+  const vychet = vychetOn ? vychetPerYear * term : 0;
+  
+  // Страховая защита
+  const insurance = nszhBalance;
+  
+  // Итого
+  const totalAmount = nszhBalance + vkladBalance + vychet;
+  
+  // Обновление UI
+  document.getElementById('nszh-amount-new').textContent = formatMoney(nszhAmount);
+  document.getElementById('nszh-income-new').textContent = formatMoney(nszhIncome);
+  document.getElementById('vklad-amount-new').textContent = formatMoney(vkladAmount);
+  document.getElementById('vklad-income-new').textContent = formatMoney(vkladIncome);
+  document.getElementById('nszh-vychet-amount-new').textContent = formatMoney(vychet);
+  document.getElementById('nszh-insurance-new').textContent = formatMoney(insurance);
+  document.getElementById('nszh-total-amount-new').textContent = formatMoney(totalAmount);
+  document.getElementById('total-years').textContent = term;
+  
+  // Текст стратегии
+  const strategyText = `вы разделили сумму ${formatMoney(totalSum)} между НСЖ (${nszhPercent}%) и вкладом (${vkladPercent}%). Итого через ${term} ${getYearWord(term)}: <b>${formatMoney(totalAmount)}</b>. Вы получаете и высокую доходность вклада, и налоговый вычет от НСЖ, и страховую защиту.`;
+  document.getElementById('strategy-text').innerHTML = strategyText;
+}
+
+function getYearWord(years) {
+  if (years === 1) return 'год';
+  if (years >= 2 && years <= 4) return 'года';
+  return 'лет';
+}
+
+function formatMoney(n) {
+  return Math.round(n).toLocaleString('ru-RU') + ' ₽';
+}
+
+// Учёт продаж
+const products = [
+  {id: 'vklady', name: '💰 Вклады'},
+  {id: 'credits', name: '💳 Кредиты наличными'},
+  {id: 'ipoteka', name: '🏠 Ипотека'},
+  {id: 'cards-debet', name: '💳 Дебетовые карты'},
+  {id: 'cards-credit', name: '💳 Кредитные карты'},
+  {id: 'nszh', name: '🛡️ НСЖ'},
+  {id: 'insurance', name: '🛡️ Страхование'},
+  {id: 'garantii', name: '📜 Банковские гарантии'},
+  {id: 'rko', name: '🏦 РКО'}
+];
+
+function initSales() {
+  const saved = JSON.parse(localStorage.getItem('absolute-sales-v2') || '{}');
+  const tbody = document.getElementById('sales-tbody');
+  tbody.innerHTML = '';
+  let totalFact = 0, totalPlan = 0;
+  
+  products.forEach(p => {
+    const plan = saved[p.id + '-plan'] || 0;
+    const fact = saved[p.id + '-fact'] || 0;
+    totalFact += fact;
+    totalPlan += plan;
+    const percent = plan > 0 ? Math.round((fact / plan) * 100) : 0;
+    const color = plan === 0 ? '#888' : percent >= 100 ? 'var(--success)' : percent >= 70 ? 'var(--warning)' : 'var(--primary)';
+    tbody.innerHTML += `
+      <tr>
+        <td>${p.name}</td>
+        <td><input type="number" id="plan-${p.id}" value="${plan}" min="0" onchange="updateStats()"></td>
+        <td><input type="number" id="fact-${p.id}" value="${fact}" min="0" onchange="updateStats()"></td>
+        <td style="color:${color}; font-weight:bold;">${plan > 0 ? percent + '%' : '—'}</td>
+        <td>
+          <div style="background:#eee; border-radius:10px; overflow:hidden; height:20px;">
+            <div style="background:${color}; height:100%; width:${plan > 0 ? Math.min(percent, 100) : 0}%; transition:width 0.5s;"></div>
+          </div>
+        </td>
+      </tr>
+    `;
+  });
+  
+  document.getElementById('stat-total').textContent = totalFact;
+  document.getElementById('stat-plan-total').textContent = totalPlan;
+  const totalPercent = totalPlan > 0 ? Math.round((totalFact / totalPlan) * 100) : 0;
+  document.getElementById('stat-percent').textContent = totalPlan > 0 ? totalPercent + '%' : '—';
+}
+
+function updateStats() {
+  saveSales(false);
+  initSales();
+}
+
+function saveSales(showAlert = true) {
+  const data = {};
+  products.forEach(p => {
+    data[p.id + '-plan'] = parseInt(document.getElementById('plan-' + p.id).value) || 0;
+    data[p.id + '-fact'] = parseInt(document.getElementById('fact-' + p.id).value) || 0;
+  });
+  localStorage.setItem('absolute-sales-v2', JSON.stringify(data));
+  if (showAlert) alert('✅ Данные сохранены!');
+}
+
+function resetSales() {
+  if (confirm('Вы уверены, что хотите сбросить все данные (планы и факты)?')) {
+    localStorage.removeItem('absolute-sales-v2');
+    initSales();
+  }
+}
+
+function exportSales() {
+  const data = {};
+  products.forEach(p => {
+    data[p.id + '-plan'] = parseInt(document.getElementById('plan-' + p.id).value) || 0;
+    data[p.id + '-fact'] = parseInt(document.getElementById('fact-' + p.id).value) || 0;
+  });
+  
+  let report = 'ОТЧЁТ ПО ПРОДАЖАМ — Банк Абсолют\n';
+  report += 'Месяц: Июль 2026\n';
+  report += '=========================\n\n';
+  let totalFact = 0, totalPlan = 0;
+  products.forEach(p => {
+    const plan = data[p.id + '-plan'];
+    const fact = data[p.id + '-fact'];
+    totalFact += fact;
+    totalPlan += plan;
+    const percent = plan > 0 ? Math.round((fact / plan) * 100) : 0;
+    report += `${p.name}: ${fact}/${plan} (${plan > 0 ? percent + '%' : 'план не задан'})\n`;
+  });
+  report += `\nИТОГО: ${totalFact}/${totalPlan}`;
+  if (totalPlan > 0) report += ` (${Math.round(totalFact/totalPlan*100)}%)`;
+  
+  const blob = new Blob([report], {type: 'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'продажи-июль-2026.txt';
+  a.click();
+}
+
+// Инициализация
+initSales();
+calcVkladNew();
+calcNszhNew();
+</script>
+
+</body>
+</html>
